@@ -1,19 +1,17 @@
 import { redirect } from 'next/navigation'
-import { getAppMeta, getBookings, getCurrentProfile, getProducts, getSettings } from '@/lib/data'
+import { getBookings, getCurrentProfile, getProducts, getSettings } from '@/lib/data'
 import { SessionSetting } from '@/components/session-setting'
 import { QuickSelectManager } from '@/components/quick-select-manager'
-import { AppVersionSetting } from '@/components/app-version-setting'
 import { CsvExportButton } from '@/components/csv-export-button'
 
 export default async function EinstellungenPage() {
   const profile = await getCurrentProfile()
   if (!profile) redirect('/login')
 
-  const [settings, products, bookings, appMeta] = await Promise.all([
+  const [settings, products, bookings] = await Promise.all([
     getSettings(),
     getProducts(),
     getBookings(),
-    getAppMeta(),
   ])
   const isAdmin = profile.role === 'admin'
 
@@ -42,9 +40,6 @@ export default async function EinstellungenPage() {
         </div>
       </div>
 
-      {isAdmin && (
-        <AppVersionSetting initialVersion={appMeta.version} initialBuildDate={appMeta.build_date} />
-      )}
     </div>
   )
 }

@@ -135,7 +135,8 @@ export function RoomsManager({
           </button>
         </div>
 
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium">Raum</th>
@@ -209,6 +210,7 @@ export function RoomsManager({
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

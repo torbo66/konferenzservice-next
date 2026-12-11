@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
-import { getAppMeta, getCurrentProfile, getLocations } from '@/lib/data'
+import { getCurrentProfile, getLocations, getSettings } from '@/lib/data'
 import { Sidebar } from './sidebar'
+import { IdleLogout } from '@/components/idle-logout'
 
 export default async function AppLayout({
   children,
@@ -10,22 +11,21 @@ export default async function AppLayout({
   const profile = await getCurrentProfile()
   if (!profile) redirect('/login')
 
-  const [locations, appMeta] = await Promise.all([getLocations(), getAppMeta()])
+  const [locations, settings] = await Promise.all([getLocations(), getSettings()])
   const locationLabel =
     profile.role === 'admin'
       ? 'Alle Standorte'
       : locations.find((l) => l.id === profile.location_id)?.name ?? 'Kein Standort'
 
   return (
-    <div className="min-h-screen flex bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col md:flex-row bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
       <Sidebar
         role={profile.role}
         displayName={profile.vorname ?? profile.username}
         locationLabel={locationLabel}
-        appVersion={appMeta.version}
-        appBuildDate={appMeta.build_date}
       />
-      <main className="flex-1 min-w-0 px-8 py-8">{children}</main>
+      <main className="flex-1 min-w-0 px-4 py-4 pb-20 md:px-8 md:py-8 md:pb-8">{children}</main>
+      <IdleLogout timeoutMinutes={settings.timeout} />
     </div>
   )
 }
