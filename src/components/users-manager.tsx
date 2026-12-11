@@ -142,7 +142,8 @@ export function UsersManager({
         Benutzer
       </div>
       <div className="p-4">
-        <table className="w-full text-sm table-fixed">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-sm table-fixed">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium w-[16%]">Benutzername</th>
@@ -196,6 +197,7 @@ export function UsersManager({
             ))}
           </tbody>
         </table>
+        </div>
         <button className="btn-secondary mt-4" onClick={openCreate}>
           + Benutzer hinzufügen
         </button>
