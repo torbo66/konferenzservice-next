@@ -3,10 +3,7 @@
  *
  * PFLEGE: Bei jeder Änderung, die ausgerollt wird, hier einen Eintrag ergänzen
  * und die Version in package.json anheben (gleiche Nummer). Neueste Version
- * steht oben. Schema: major.minor.patch
- *   major  grosse Umbauten
- *   minor  neue Funktionen
- *   patch  Fehlerbehebungen und Kleinigkeiten
+ * steht oben. Wir bleiben bei 2.2.x und zaehlen nur die dritte Stelle hoch.
  */
 
 export interface ReleaseNote {
@@ -17,6 +14,15 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: ReleaseNote[] = [
+  {
+    version: '2.2.1',
+    date: '11.12.2026',
+    changes: [
+      'Benutzerverwaltung: Knopf "PW" setzt das Passwort eines Nutzers zurück. Das neue Passwort wird einmalig angezeigt und lässt sich kopieren. Der Nutzer muss es beim nächsten Anmelden ändern.',
+      'Beim Anlegen eines Benutzers wird das erzeugte Startpasswort jetzt angezeigt. Vorher war es nur in der Datenbank und für niemanden sichtbar.',
+      'Der Hinweis im Anlegen-Fenster nannte ein festes Standardpasswort, das so nicht vergeben wird. Text korrigiert.',
+    ],
+  },
   {
     version: '2.2.0',
     date: '11.12.2026',

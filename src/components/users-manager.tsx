@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { PasswordModal } from '@/components/password-modal'
 import type { Location, Profile, Role } from '@/lib/types'
 
 type UserRow = Profile
@@ -34,6 +35,11 @@ export function UsersManager({
   const [role, setRole] = useState<Role>('user')
   const [locationId, setLocationId] = useState('')
   const [saving, setSaving] = useState(false)
+  const [credentials, setCredentials] = useState<{
+    username: string
+    password: string
+    isNew: boolean
+  } | null>(null)
 
   function openCreate() {
     setEditing(null)
@@ -93,7 +99,7 @@ export function UsersManager({
         })
         if (error) throw error
       } else {
-        const { error } = await supabase.rpc('admin_create_user', {
+        const { data, error } = await supabase.rpc('admin_create_user', {
           p_username: username.trim(),
           p_vorname: vorname.trim(),
           p_nachname: nachname.trim(),
@@ -102,6 +108,8 @@ export function UsersManager({
           p_location_id: location_id,
         })
         if (error) throw error
+        const pw = (data as { password?: string } | null)?.password
+        if (pw) setCredentials({ username: username.trim(), password: pw, isNew: true })
       }
       const { data: rows } = await supabase.from('profiles').select('*').order('username')
       setUsers((rows as UserRow[]) ?? [])
@@ -120,6 +128,19 @@ export function UsersManager({
     if (!error) {
       setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, location_id } : x)))
     }
+  }
+
+  async function resetPassword(u: UserRow) {
+    if (!confirm(`Passwort für "${u.username}" zurücksetzen? Das bisherige Passwort gilt dann nicht mehr.`))
+      return
+    const { data, error } = await supabase.rpc('admin_reset_password', { p_user_id: u.id })
+    const pw = (data as { password?: string } | null)?.password
+    if (error || !pw) {
+      alert('Zurücksetzen fehlgeschlagen.')
+      console.error(error)
+      return
+    }
+    setCredentials({ username: u.username, password: pw, isNew: false })
   }
 
   async function deleteUser(u: UserRow) {
@@ -147,11 +168,11 @@ export function UsersManager({
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium w-[16%]">Benutzername</th>
-              <th className="py-2 font-medium w-[18%]">Vorname</th>
-              <th className="py-2 font-medium w-[18%]">Nachname</th>
+              <th className="py-2 font-medium w-[16%]">Vorname</th>
+              <th className="py-2 font-medium w-[16%]">Nachname</th>
               <th className="py-2 font-medium w-[12%]">Rolle</th>
               <th className="py-2 font-medium w-[22%]">Standort</th>
-              <th className="py-2 font-medium w-[14%]">Aktionen</th>
+              <th className="py-2 font-medium w-[18%]">Aktionen</th>
             </tr>
           </thead>
           <tbody>
@@ -184,11 +205,20 @@ export function UsersManager({
                   )}
                 </td>
                 <td className="py-2 flex gap-1.5">
-                  <button className="btn-secondary" onClick={() => openEdit(u)}>
+                  <button className="btn-secondary" title="Bearbeiten" onClick={() => openEdit(u)}>
                     ✎
                   </button>
+                  {u.id !== currentUserId && (
+                    <button
+                      className="btn-secondary"
+                      title="Passwort zurücksetzen"
+                      onClick={() => resetPassword(u)}
+                    >
+                      PW
+                    </button>
+                  )}
                   {users.length > 1 && (
-                    <button className="btn-danger" onClick={() => deleteUser(u)}>
+                    <button className="btn-danger" title="Löschen" onClick={() => deleteUser(u)}>
                       ✕
                     </button>
                   )}
@@ -246,8 +276,8 @@ export function UsersManager({
               </div>
               {!editing && (
                 <div className="text-xs text-neutral-600 dark:text-neutral-500">
-                  Default-Passwort wird automatisch vergeben (EinfachZweifach + aktuelles Jahr),
-                  Nutzer muss es beim ersten Login ändern.
+                  Ein zufälliges Startpasswort wird automatisch erzeugt und nach dem Speichern
+                  einmalig angezeigt. Der Nutzer muss es beim ersten Anmelden ändern.
                 </div>
               )}
             </div>
@@ -261,6 +291,15 @@ export function UsersManager({
             </div>
           </div>
         </div>
+      )}
+
+      {credentials && (
+        <PasswordModal
+          username={credentials.username}
+          password={credentials.password}
+          isNew={credentials.isNew}
+          onClose={() => setCredentials(null)}
+        />
       )}
     </div>
   )
