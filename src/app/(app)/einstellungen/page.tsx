@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getBookings, getCurrentProfile, getProducts, getSettings } from '@/lib/data'
 import { SessionSetting } from '@/components/session-setting'
+import { PasswordChangeSetting } from '@/components/password-change-setting'
 import { QuickSelectManager } from '@/components/quick-select-manager'
 import { CsvExportButton } from '@/components/csv-export-button'
 
@@ -21,6 +22,7 @@ export default async function EinstellungenPage() {
         Ein<span className="text-lime-700 dark:text-lime-400">stellungen</span>
       </h1>
 
+      <PasswordChangeSetting email={profile.email ?? ''} />
       <SessionSetting initialTimeout={settings.timeout} editable={isAdmin} />
       <QuickSelectManager
         products={products}

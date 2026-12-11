@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.2',
+    date: '11.12.2026',
+    changes: [
+      'Einstellungen: Jeder kann sein eigenes Passwort selbst ändern. Dafür wird das aktuelle Passwort abgefragt. Bisher ging das nur, wenn die App den Wechsel beim ersten Anmelden erzwungen hat.',
+    ],
+  },
+  {
     version: '2.2.1',
     date: '11.12.2026',
     changes: [
