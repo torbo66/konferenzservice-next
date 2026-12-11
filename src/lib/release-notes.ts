@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.7',
+    date: '11.12.2026',
+    changes: [
+      'Nur intern, keine Änderung in der Oberfläche: Projektdokumentation ergänzt (DOKUMENTATION.md und README.md).',
+    ],
+  },
+  {
     version: '2.2.6',
     date: '11.12.2026',
     changes: [
