@@ -76,12 +76,6 @@ export async function getSettings(): Promise<{
   }
 }
 
-export async function getAppMeta(): Promise<{ version: string; build_date: string }> {
-  const supabase = await createClient()
-  const { data } = await supabase.from('app_meta').select('*').eq('id', 1).single()
-  return { version: data?.version ?? '', build_date: data?.build_date ?? '' }
-}
-
 /** Sichtbare Raeume: Admin sieht alle, sonst nur der eigene Standort. */
 export function visibleRooms(rooms: Room[], profile: Profile | null): Room[] {
   if (profile?.role === 'admin') return rooms
