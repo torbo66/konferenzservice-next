@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION } from '@/lib/version'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -12,23 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [version, setVersion] = useState('')
-  const [buildDate, setBuildDate] = useState('')
 
-  useEffect(() => {
-    supabase
-      .from('app_meta')
-      .select('version, build_date')
-      .eq('id', 1)
-      .single()
-      .then(({ data }) => {
-        if (data) {
-          setVersion(data.version ?? '')
-          setBuildDate(data.build_date ?? '')
-        }
-      })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -72,15 +57,10 @@ export default function LoginPage() {
           Konferenz<span className="text-lime-700 dark:text-lime-400">Service</span>
         </h1>
         <p className="text-xs text-neutral-600 dark:text-neutral-500 font-mono mb-8">
-          {version ? (
-            <>
-              {'// Dashboard ' + version}
-              <br />
-              {'// Stand ' + buildDate}
-            </>
-          ) : (
-            '// Anmeldung'
-          )}
+          {'// Dashboard ' + APP_VERSION}
+          <br />
+          {'// Stand ' + APP_BUILD_DATE}
+          {APP_COMMIT && ' · ' + APP_COMMIT}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

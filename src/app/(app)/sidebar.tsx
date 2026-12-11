@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { Role } from '@/lib/types'
 import { LogoutButton } from './logout-button'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION } from '@/lib/version'
 
 interface NavItem {
   label: string
@@ -26,14 +27,10 @@ export function Sidebar({
   role,
   displayName,
   locationLabel,
-  appVersion,
-  appBuildDate,
 }: {
   role: Role
   displayName: string
   locationLabel: string
-  appVersion: string
-  appBuildDate: string
 }) {
   const pathname = usePathname()
   const items = NAV_ITEMS.filter((i) => i.roles.includes(role))
@@ -44,6 +41,12 @@ export function Sidebar({
         <h1 className="text-lg font-bold">
           Konferenz<span className="text-lime-700 dark:text-lime-400">Service</span>
         </h1>
+        <div className="mt-1 text-[10px] font-mono text-neutral-500 dark:text-neutral-500">
+          {APP_VERSION}
+          <br />
+          {APP_BUILD_DATE}
+          {APP_COMMIT && ` · ${APP_COMMIT}`}
+        </div>
       </div>
 
       <nav className="flex-1 px-2 space-y-1">
@@ -81,13 +84,6 @@ export function Sidebar({
           <LogoutButton />
           <ThemeToggle />
         </div>
-        {appVersion && (
-          <div className="mt-3 text-[10px] text-neutral-400 dark:text-neutral-600">
-            {appVersion}
-            <br />
-            {appBuildDate}
-          </div>
-        )}
       </div>
     </aside>
   )
