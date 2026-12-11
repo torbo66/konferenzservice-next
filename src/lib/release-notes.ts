@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.4',
+    date: '11.12.2026',
+    changes: [
+      'Beim erzwungenen Passwortwechsel nach dem ersten Anmelden wird zusätzlich das aktuelle Passwort abgefragt. Damit funktioniert die Seite auch, wenn Supabase diese Abfrage serverseitig verlangt.',
+    ],
+  },
+  {
     version: '2.2.3',
     date: '11.12.2026',
     changes: [
