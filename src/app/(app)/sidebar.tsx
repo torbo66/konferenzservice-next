@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { Role } from '@/lib/types'
 import { LogoutButton } from './logout-button'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION } from '@/lib/version'
+import { VersionButton } from '@/components/version-button'
 
 interface NavItem {
   label: string
@@ -42,12 +42,7 @@ export function Sidebar({
         <h1 className="text-lg font-bold">
           Konferenz<span className="text-lime-700 dark:text-lime-400">Service</span>
         </h1>
-        <div className="mt-1 text-[10px] font-mono text-neutral-500 dark:text-neutral-500">
-          {APP_VERSION}
-          <br />
-          {APP_BUILD_DATE}
-          {APP_COMMIT && ` · ${APP_COMMIT}`}
-        </div>
+        <VersionButton />
       </div>
 
       <nav className="flex-1 px-2 space-y-1">
@@ -95,7 +90,7 @@ export function Sidebar({
             Konferenz<span className="text-lime-700 dark:text-lime-400">Service</span>
           </div>
           <div className="text-[10px] font-mono text-neutral-500 truncate">
-            {APP_VERSION} · {displayName} ({role}) · {locationLabel}
+            <VersionButton layout="inline" /> · {displayName} ({role}) · {locationLabel}
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
