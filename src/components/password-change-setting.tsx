@@ -2,8 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-
-const MIN_LENGTH = 6
+import { PASSWORD_RULE_TEXT, checkPassword } from '@/lib/password-policy'
 
 /**
  * Eigenes Passwort ändern, für alle Rollen.
@@ -26,8 +25,9 @@ export function PasswordChangeSetting({ email }: { email: string }) {
       setMessage({ text: 'Keine E-Mail hinterlegt. Bitte beim Admin melden.', ok: false })
       return
     }
-    if (next.length < MIN_LENGTH) {
-      setMessage({ text: `Das neue Passwort braucht mindestens ${MIN_LENGTH} Zeichen.`, ok: false })
+    const ruleError = checkPassword(next)
+    if (ruleError) {
+      setMessage({ text: ruleError, ok: false })
       return
     }
     if (next !== repeat) {
@@ -46,11 +46,23 @@ export function PasswordChangeSetting({ email }: { email: string }) {
         password: current,
       })
       if (checkError) {
-        setMessage({ text: 'Das aktuelle Passwort stimmt nicht.', ok: false })
-        return
+        const code = (checkError as { code?: string }).code
+        // weak_password heisst: Passwort stimmt, erfuellt nur die neuen Regeln nicht.
+        // Genau diese Leute wollen wir hier durchlassen.
+        if (code !== 'weak_password') {
+          const wrong = code === 'invalid_credentials' || /invalid login/i.test(checkError.message)
+          setMessage({
+            text: wrong ? 'Das aktuelle Passwort stimmt nicht.' : 'Prüfung fehlgeschlagen: ' + checkError.message,
+            ok: false,
+          })
+          return
+        }
       }
 
-      const { error: updateError } = await supabase.auth.updateUser({ password: next })
+      const { error: updateError } = await supabase.auth.updateUser({
+        password: next,
+        current_password: current,
+      })
       if (updateError) {
         setMessage({ text: 'Ändern fehlgeschlagen: ' + updateError.message, ok: false })
         return
@@ -77,6 +89,8 @@ export function PasswordChangeSetting({ email }: { email: string }) {
         <Field label="Aktuelles Passwort" value={current} onChange={setCurrent} autoComplete="current-password" />
         <Field label="Neues Passwort" value={next} onChange={setNext} autoComplete="new-password" />
         <Field label="Neues Passwort wiederholen" value={repeat} onChange={setRepeat} autoComplete="new-password" />
+
+        <div className="text-xs text-neutral-600 dark:text-neutral-500">{PASSWORD_RULE_TEXT}</div>
 
         {message && (
           <div

@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.3',
+    date: '11.12.2026',
+    changes: [
+      'Neue Passwörter brauchen mindestens 10 Zeichen und ein Sonderzeichen. Gilt beim Ändern in den Einstellungen und beim erzwungenen Wechsel nach dem ersten Anmelden. Bestehende Passwörter bleiben gültig, bis sie geändert werden.',
+    ],
+  },
+  {
     version: '2.2.2',
     date: '11.12.2026',
     changes: [

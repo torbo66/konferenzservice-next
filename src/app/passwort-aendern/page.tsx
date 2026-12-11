@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { PASSWORD_RULE_TEXT, checkPassword } from '@/lib/password-policy'
 
 export default function PasswortAendernPage() {
   const router = useRouter()
@@ -15,8 +16,9 @@ export default function PasswortAendernPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    if (password.length < 6) {
-      setError('Passwort muss mindestens 6 Zeichen haben.')
+    const ruleError = checkPassword(password)
+    if (ruleError) {
+      setError(ruleError)
       return
     }
     if (password !== confirm) {
@@ -75,6 +77,8 @@ export default function PasswortAendernPage() {
               className="w-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-lime-400"
             />
           </div>
+
+          <div className="text-xs text-neutral-600 dark:text-neutral-500">{PASSWORD_RULE_TEXT}</div>
 
           {error && (
             <div className="text-red-600 dark:text-red-500 text-xs font-mono">{error}</div>
