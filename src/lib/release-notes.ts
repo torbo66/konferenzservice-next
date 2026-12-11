@@ -15,6 +15,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.5',
+    date: '11.12.2026',
+    changes: [
+      'Zurückgesetzte Passwörter werfen den Nutzer jetzt überall raus. Vorher blieb er auf offenen Geräten angemeldet, obwohl das Passwort schon geändert war.',
+      'Beim eigenen Passwortwechsel in den Einstellungen werden alle anderen Geräte abgemeldet. Das Gerät, an dem man gerade arbeitet, bleibt angemeldet.',
+    ],
+  },
+  {
     version: '2.2.4',
     date: '11.12.2026',
     changes: [

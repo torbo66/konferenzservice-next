@@ -71,10 +71,16 @@ export function PasswordChangeSetting({ email }: { email: string }) {
       // Kennzeichen "muss Passwort ändern" zurücksetzen, falls es gesetzt war
       await supabase.rpc('mark_password_changed')
 
+      // Andere Geraete abmelden, die eigene Sitzung bleibt offen
+      await supabase.auth.signOut({ scope: 'others' })
+
       setCurrent('')
       setNext('')
       setRepeat('')
-      setMessage({ text: 'Passwort geändert.', ok: true })
+      setMessage({
+        text: 'Passwort geändert. Andere Geräte wurden abgemeldet.',
+        ok: true,
+      })
     } finally {
       setSaving(false)
     }
