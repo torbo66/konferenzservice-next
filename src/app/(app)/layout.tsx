@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { getCurrentProfile, getLocations, getSettings } from '@/lib/data'
 import { Sidebar } from './sidebar'
 import { IdleLogout } from '@/components/idle-logout'
+import { OfflineBanner } from '@/components/offline-banner'
 
 export default async function AppLayout({
   children,
@@ -26,6 +27,7 @@ export default async function AppLayout({
       />
       <main className="flex-1 min-w-0 px-4 py-4 pb-20 md:px-8 md:py-8 md:pb-8">{children}</main>
       <IdleLogout timeoutMinutes={settings.timeout} />
+      <OfflineBanner />
     </div>
   )
 }

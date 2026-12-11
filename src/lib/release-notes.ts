@@ -15,6 +15,15 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.8',
+    date: '11.12.2026',
+    changes: [
+      'Fehlt die Verbindung, erscheint oben ein Warnbalken.',
+      'Service: Lieferstatus und Verbrauch meldeten bisher nichts, wenn das Speichern fehlschlug. Jetzt kommt eine deutliche Meldung, das Fenster bleibt offen und die Eingaben bleiben erhalten.',
+      'Die automatische Abmeldung pausiert, solange keine Verbindung besteht. Sonst würde man ausgesperrt, ohne sich neu anmelden zu können.',
+    ],
+  },
+  {
     version: '2.2.7',
     date: '11.12.2026',
     changes: [

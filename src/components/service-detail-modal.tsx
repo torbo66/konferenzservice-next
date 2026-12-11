@@ -30,10 +30,12 @@ export function ServiceDetailModal({
 }) {
   const supabase = createClient()
   const [saving, setSaving] = useState(false)
+  const [fehler, setFehler] = useState('')
   const deliveryStatus = booking.delivery_status || 'offen'
 
   async function advance(next: string) {
     setSaving(true)
+    setFehler('')
     const { data, error } = await supabase
       .from('bookings')
       .update({ delivery_status: next })
@@ -41,10 +43,16 @@ export function ServiceDetailModal({
       .select()
       .single()
     setSaving(false)
-    if (!error) {
-      onUpdated(data as Booking)
-      onClose()
+    if (error) {
+      setFehler(
+        typeof navigator !== 'undefined' && !navigator.onLine
+          ? 'Keine Verbindung. Der Status wurde nicht gespeichert. Sobald wieder Netz da ist, erneut tippen.'
+          : 'Nicht gespeichert: ' + error.message
+      )
+      return
     }
+    onUpdated(data as Booking)
+    onClose()
   }
 
   function print() {
@@ -106,6 +114,11 @@ export function ServiceDetailModal({
             ))
           )}
         </div>
+
+        {fehler && (
+          <div className="px-5 pb-2 text-xs text-red-600 dark:text-red-500 print:hidden">{fehler}</div>
+        )}
+
         <div className="flex justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 print:hidden">
           <button className="btn-secondary" onClick={print}>
             Drucken

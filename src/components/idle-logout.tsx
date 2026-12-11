@@ -63,6 +63,14 @@ export function IdleLogout({ timeoutMinutes }: { timeoutMinutes: number }) {
     }
 
     function check() {
+      // Ohne Verbindung nicht abmelden: Neuanmelden waere unmoeglich und
+      // die Sitzung laesst sich ohnehin nicht sauber beenden.
+      if (!navigator.onLine) {
+        lastActivity.current = Date.now()
+        writeShared(lastActivity.current)
+        setRemaining(null)
+        return
+      }
       const shared = readShared()
       const last = Math.max(lastActivity.current, shared ?? 0)
       const left = last + timeoutMs - Date.now()
@@ -88,15 +96,17 @@ export function IdleLogout({ timeoutMinutes }: { timeoutMinutes: number }) {
 
     ACTIVITY_EVENTS.forEach((e) => window.addEventListener(e, onActivity, { passive: true }))
     document.addEventListener('visibilitychange', check)
+    window.addEventListener('online', touch)
     const id = window.setInterval(check, 1000)
     check()
 
     return () => {
       ACTIVITY_EVENTS.forEach((e) => window.removeEventListener(e, onActivity))
       document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('online', touch)
       window.clearInterval(id)
     }
-  }, [router, timeoutMs])
+  }, [router, timeoutMs, touch])
 
   if (remaining === null) return null
 

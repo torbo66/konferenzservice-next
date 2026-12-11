@@ -24,6 +24,7 @@ export function ServiceConsumptionModal({
     return map
   })
   const [saving, setSaving] = useState(false)
+  const [fehler, setFehler] = useState('')
 
   const lines = (booking.products ?? [])
     .map((p) => ({ ordered: p, product: products.find((x) => x.id === p.id) }))
@@ -35,6 +36,7 @@ export function ServiceConsumptionModal({
 
   async function save() {
     setSaving(true)
+    setFehler('')
     const { data, error } = await supabase
       .from('bookings')
       .update({ billing_data: consumed })
@@ -42,10 +44,16 @@ export function ServiceConsumptionModal({
       .select()
       .single()
     setSaving(false)
-    if (!error) {
-      onSaved(data as Booking)
-      onClose()
+    if (error) {
+      setFehler(
+        typeof navigator !== 'undefined' && !navigator.onLine
+          ? 'Keine Verbindung. Der Verbrauch wurde nicht gespeichert. Das Fenster bleibt offen, die Eingaben bleiben erhalten.'
+          : 'Nicht gespeichert: ' + error.message
+      )
+      return
     }
+    onSaved(data as Booking)
+    onClose()
   }
 
   return (
@@ -100,6 +108,10 @@ export function ServiceConsumptionModal({
             )
           })}
         </div>
+        {fehler && (
+          <div className="px-5 pb-2 text-xs text-red-600 dark:text-red-500">{fehler}</div>
+        )}
+
         <div className="flex justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800">
           <button className="btn-secondary" onClick={onClose}>
             Abbrechen
