@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hostinger-Build: PostCSS in Worker-Threads statt Kindprozessen (kein Loopback-TCP noetig)
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
