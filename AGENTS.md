@@ -12,3 +12,12 @@ Jede Änderung, die ausgerollt wird, braucht zwei Dinge:
 2. Einen Eintrag in `src/lib/release-notes.ts` mit derselben Versionsnummer, dem Datum und je einem Punkt pro Änderung, in verständlichem Deutsch für Anwender. Neueste Version steht oben.
 
 Die Anzeige in der App liest beides automatisch. Ohne Eintrag fehlt die Version in den Release Notes.
+
+# KonferenzService: Freigaben und Rücksprung
+
+Nach jedem erfolgreichen Deploy wird der Stand mit `skripte\freigabe.ps1` markiert (Marke `v<version>`).
+Der Rücksprung auf eine ältere Version läuft über `skripte\ruecksprung.ps1 v2.2.3`: er erzeugt einen
+normalen neuen Commit, kein Force-Push, keine umgeschriebene Historie. Details in `FREIGABE.md`.
+
+Datenbankänderungen werden dadurch nicht zurückgenommen. Vor jeder Migration gehört eine Sicherung
+mit `skripte\datenbank-sichern.ps1` dazu, der Free-Plan von Supabase hat keine eigene.

@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.6',
+    date: '11.12.2026',
+    changes: [
+      'Nur intern, keine Änderung in der Oberfläche: Skripte für Freigabe, Rücksprung auf eine ältere Version und Datenbanksicherung, dazu die Anleitung FREIGABE.md.',
+    ],
+  },
+  {
     version: '2.2.5',
     date: '11.12.2026',
     changes: [
