@@ -141,7 +141,8 @@ export function ProductsManager({
           placeholder="Suche nach Name, PLU oder Kategorie..."
           className="input w-full mb-3"
         />
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium">PLU</th>
@@ -193,6 +194,7 @@ export function ProductsManager({
             )}
           </tbody>
         </table>
+        </div>
         <button className="btn-secondary mt-4" onClick={openCreate}>
           + Produkt hinzufügen
         </button>
