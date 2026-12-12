@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import type { Booking, CostCenter, Location, Product, Profile, Room } from '@/lib/types'
-import { BookingRow, nextStatus, previousStatus } from './booking-row'
+import { BookingCard, BookingRow, nextStatus, previousStatus } from './booking-row'
 import { deleteBooking, setBookingStatus } from '@/lib/booking-actions'
 import { BookingModal } from './booking-modal'
 import { BookingPrintModal } from './booking-print-modal'
@@ -137,7 +137,7 @@ export function CalendarView({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="text-xl font-bold">
           Kal<span className="text-lime-700 dark:text-lime-400">ender</span>
         </h1>
@@ -190,7 +190,7 @@ export function CalendarView({
                     className={`relative w-9 h-9 rounded-full flex items-center justify-center text-sm font-mono transition-colors
                       ${count > 0 ? 'bg-lime-400 text-black font-semibold' : 'hover:bg-neutral-200 dark:hover:bg-neutral-800'}
                       ${isToday ? 'ring-1 ring-cyan-400' : ''}
-                      ${isSelected ? 'ring-2 ring-white' : ''}
+                      ${isSelected ? 'ring-2 ring-neutral-900 dark:ring-white' : ''}
                     `}
                   >
                     {d.getDate()}
@@ -225,7 +225,28 @@ export function CalendarView({
               })
             : 'Kein Tag ausgewählt'}
         </div>
-        <table className="w-full text-sm">
+        <ul className="lg:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
+          {dayBookings.length === 0 && (
+            <li className="py-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
+              {selected ? 'Keine Aufträge an diesem Tag.' : 'Datum im Kalender auswählen.'}
+            </li>
+          )}
+          {dayBookings.map((b) => (
+            <BookingCard
+              key={b.id}
+              booking={b}
+              rooms={rooms}
+              locations={locations}
+              role={profile.role}
+              onEdit={openEdit}
+              onAdvanceStatus={handleAdvanceStatus}
+              onRevertStatus={handleRevertStatus}
+              onDelete={handleDelete}
+              onPrint={setPrintBooking}
+            />
+          ))}
+        </ul>
+        <table className="hidden lg:table w-full text-sm">
           <thead>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {['Raum', 'Standort', 'Datum / Zeit', 'Kostenstelle', 'Teilnehmer', 'Produkte', 'Status', 'Aktionen'].map(

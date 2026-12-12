@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -111,7 +112,7 @@ export function IdleLogout({ timeoutMinutes }: { timeoutMinutes: number }) {
   if (remaining === null) return null
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 print:hidden" role="alertdialog" aria-live="assertive">
+    <Dialog role="alertdialog" label="Sitzung läuft ab" onClose={touch} className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 print:hidden">
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-sm p-5">
         <div className="text-sm font-bold mb-2">Sitzung läuft ab</div>
         <p className="text-sm text-neutral-700 dark:text-neutral-300 mb-4">
@@ -121,6 +122,6 @@ export function IdleLogout({ timeoutMinutes }: { timeoutMinutes: number }) {
           Angemeldet bleiben
         </button>
       </div>
-    </div>
+    </Dialog>
   )
 }

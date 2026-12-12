@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import type { Booking, CostCenter, Location, Product, Profile, Room } from '@/lib/types'
-import { BookingRow, nextStatus, previousStatus } from './booking-row'
+import { BookingCard, BookingRow, nextStatus, previousStatus } from './booking-row'
 import { deleteBooking, setBookingStatus } from '@/lib/booking-actions'
 import { BookingModal } from './booking-modal'
 import { BookingPrintModal } from './booking-print-modal'
@@ -171,7 +171,28 @@ export function BookingsManager({
       )}
 
       <div className="border border-neutral-200 dark:border-neutral-800 rounded overflow-x-auto">
-        <table className="w-full text-sm">
+        <ul className="lg:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
+          {filtered.length === 0 && (
+            <li className="py-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
+              Keine Buchungen gefunden.
+            </li>
+          )}
+          {filtered.map((b) => (
+            <BookingCard
+              key={b.id}
+              booking={b}
+              rooms={rooms}
+              locations={locations}
+              role={profile.role}
+              onEdit={openEdit}
+              onAdvanceStatus={handleAdvanceStatus}
+              onRevertStatus={handleRevertStatus}
+              onDelete={handleDelete}
+              onPrint={setPrintBooking}
+            />
+          ))}
+        </ul>
+        <table className="hidden lg:table w-full text-sm">
           <thead>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {headers.map((h) => (

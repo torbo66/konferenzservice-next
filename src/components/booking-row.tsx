@@ -132,3 +132,74 @@ export function BookingRow({
     </tr>
   )
 }
+
+export function BookingCard({
+  booking: b,
+  rooms,
+  locations,
+  role,
+  onEdit,
+  onAdvanceStatus,
+  onRevertStatus,
+  onDelete,
+  onPrint,
+}: Omit<Parameters<typeof BookingRow>[0], 'compact'>) {
+  const locked = b.status === 'billed' && role !== 'admin'
+  const count = b.products?.reduce((s, p) => s + p.qty, 0) ?? 0
+  const zurueck = previousStatus(b.status)
+  const knopf = 'btn-secondary min-h-11 whitespace-nowrap'
+
+  return (
+    <li className="p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="font-bold min-w-0 break-words">{b.room}</div>
+        <span className={`text-xs px-2 py-0.5 rounded shrink-0 ${STATUS_CLASS[b.status]}`}>
+          {STATUS_LABEL[b.status]}
+        </span>
+      </div>
+      <div className="text-sm mt-1">
+        {new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE', {
+          weekday: 'short',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        })}
+        , {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)}
+      </div>
+      <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+        {roomLocationName(rooms, locations, b.room)} · {b.costcenter} · {b.participants} Teilnehmer ·{' '}
+        {count} Pos.
+      </div>
+      <div className="flex flex-wrap gap-2 mt-3">
+        {!locked && b.status !== 'billed' && (
+          <button className={knopf} onClick={() => onAdvanceStatus(b)}>
+            {nextStatusLabel(b.status)}
+          </button>
+        )}
+        {zurueck && (
+          <button
+            className={knopf}
+            aria-label={`Status zurück auf ${STATUS_LABEL[zurueck]}`}
+            onClick={() => onRevertStatus(b)}
+          >
+            ↩ Zurück
+          </button>
+        )}
+        {!locked && (
+          <button className={knopf} onClick={() => onEdit(b)}>
+            Bearbeiten
+          </button>
+        )}
+        <button className={knopf} onClick={() => onPrint(b)}>
+          Drucken
+        </button>
+        {!locked && (
+          <button className="btn-danger min-h-11 ml-auto" onClick={() => onDelete(b)}>
+            Löschen
+          </button>
+        )}
+        {locked && <span className="text-xs text-neutral-600 dark:text-neutral-400 self-center">🔒 gesperrt</span>}
+      </div>
+    </li>
+  )
+}

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Dialog } from './dialog'
+import { useState } from 'react'
 import { RELEASE_NOTES } from '@/lib/release-notes'
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION } from '@/lib/version'
 
@@ -10,15 +11,6 @@ import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION } from '@/lib/version'
  */
 export function VersionButton({ layout = 'block' }: { layout?: 'block' | 'inline' }) {
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
 
   return (
     <>
@@ -45,12 +37,9 @@ export function VersionButton({ layout = 'block' }: { layout?: 'block' | 'inline
       </button>
 
       {open && (
-        <div
+        <Dialog label="Release Notes" onClose={() => setOpen(false)}
           className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 print:hidden"
           onClick={() => setOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Release Notes"
         >
           <div
             className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col"
@@ -99,7 +88,7 @@ export function VersionButton({ layout = 'block' }: { layout?: 'block' | 'inline
               </button>
             </div>
           </div>
-        </div>
+        </Dialog>
       )}
     </>
   )

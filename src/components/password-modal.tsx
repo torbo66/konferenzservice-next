@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useState } from 'react'
 
 /**
@@ -30,7 +31,7 @@ export function PasswordModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <Dialog label={isNew ? 'Benutzer angelegt' : 'Passwort zurückgesetzt'} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-md">
         <div className="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 text-sm font-bold">
           {isNew ? 'Benutzer angelegt' : 'Passwort zurückgesetzt'}
@@ -62,6 +63,6 @@ export function PasswordModal({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   )
 }

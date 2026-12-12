@@ -1,13 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+function subscribe(onChange: () => void) {
+  const o = new MutationObserver(onChange)
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => o.disconnect()
+}
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(true)
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'))
-  }, [])
+  const dark = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.classList.contains('dark'),
+    () => true
+  )
 
   function toggle() {
     const next = !dark
@@ -15,9 +21,8 @@ export function ThemeToggle() {
     try {
       localStorage.setItem('ks_theme', next ? 'dark' : 'light')
     } catch {
-      // localStorage nicht verfügbar (z.B. privater Modus) - Umschalten funktioniert trotzdem für die Session
+      // localStorage nicht verfügbar (z.B. privater Modus) - Umschalten gilt dann nur für die Session
     }
-    setDark(next)
   }
 
   return (

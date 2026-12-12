@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { PasswordModal } from '@/components/password-modal'
@@ -234,7 +235,7 @@ export function UsersManager({
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <Dialog label={editing ? 'Benutzer bearbeiten' : 'Benutzer hinzufügen'} onClose={() => setModalOpen(false)} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-md">
             <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
               <h2 className="font-bold">{editing ? 'Benutzer bearbeiten' : 'Benutzer hinzufügen'}</h2>
@@ -290,7 +291,7 @@ export function UsersManager({
               </button>
             </div>
           </div>
-        </div>
+        </Dialog>
       )}
 
       {credentials && (

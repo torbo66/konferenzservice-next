@@ -15,6 +15,19 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.10',
+    date: '12.12.2026',
+    changes: [
+      'Auf Handy und Tablet werden Buchungen als Karten angezeigt, nichts läuft mehr aus dem Bild.',
+      'Eine geänderte Buchung wird erst nach Rückfrage verworfen.',
+      'Fenster lassen sich mit Esc schließen, die Tastatur bleibt im Fenster.',
+      'Die App nutzt die Schrift des Geräts. Filter und Eingabefelder haben wieder die vorgesehene Breite.',
+      'Knöpfe reagieren sichtbar beim Antippen.',
+      'Hell oder Dunkel richtet sich nach dem Gerät, solange nichts selbst gewählt wurde.',
+      'Der gewählte Tag im Kalender ist auch im hellen Modus erkennbar.',
+    ],
+  },
+  {
     version: '2.2.9',
     date: '12.12.2026',
     changes: [

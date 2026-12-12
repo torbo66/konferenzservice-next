@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Booking, Product } from '@/lib/types'
@@ -64,7 +65,7 @@ export function ServiceDetailModal({
     .filter((l) => l.product)
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 print:static print:bg-white print:p-0">
+    <Dialog label={booking.room} onClose={onClose} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 print:static print:bg-white print:p-0">
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col print:bg-white print:text-black print:border-0">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 print:border-black">
           <h2 className="font-bold">{booking.room}</h2>
@@ -148,7 +149,7 @@ export function ServiceDetailModal({
           )}
         </div>
       </div>
-    </div>
+    </Dialog>
   )
 }
 

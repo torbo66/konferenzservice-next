@@ -36,48 +36,58 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
-.input {
-  width: 100%;
-  background: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: 13px;
-  color: var(--input-text);
+/* In @layer, damit Tailwind-Klassen wie w-auto diese Vorgaben überstimmen können. */
+@layer components {
+  .input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--input-text);
+  }
+  .input:focus {
+    outline: none;
+    border-color: #a3e635;
+  }
+  .btn-primary {
+    background: #a3e635;
+    color: #000;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--btn-secondary-border);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--btn-danger-text);
+    border: 1px solid var(--btn-danger-border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
 }
-.input:focus {
-  outline: none;
-  border-color: #a3e635;
-}
-.btn-primary {
-  background: #a3e635;
-  color: #000;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 13px;
-}
-.btn-primary:disabled {
-  opacity: 0.5;
-}
-.btn-secondary {
-  background: transparent;
-  color: var(--btn-secondary-text);
-  border: 1px solid var(--btn-secondary-border);
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 13px;
-}
-.btn-danger {
-  background: transparent;
-  color: var(--btn-danger-text);
-  border: 1px solid var(--btn-danger-border);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 12px;
+
+/* Druckzustand: sofortige Rückmeldung beim Antippen */
+@layer base {
+  button:not(:disabled):active,
+  a[href]:active {
+    opacity: 0.65;
+  }
 }
 
 @media print {

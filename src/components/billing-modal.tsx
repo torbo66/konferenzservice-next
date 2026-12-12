@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Booking, Product } from '@/lib/types'
@@ -65,7 +66,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
   }
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <Dialog label="Abrechnung erfassen" onClose={onClose} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="font-bold">Abrechnung erfassen</h2>
@@ -136,6 +137,6 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
           )}
         </div>
       </div>
-    </div>
+    </Dialog>
   )
 }

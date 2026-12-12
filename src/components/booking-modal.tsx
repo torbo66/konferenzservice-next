@@ -1,5 +1,6 @@
 'use client'
 
+import { Dialog } from './dialog'
 import { useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Booking, BookingProduct, CostCenter, Product, Room } from '@/lib/types'
@@ -44,6 +45,17 @@ export function BookingModal({
   const [search, setSearch] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+
+  const stand = JSON.stringify([
+    room, costcenter, date, timeFrom, timeTo, note, participants,
+    Object.entries(qty).filter(([, q]) => q > 0),
+  ])
+  const [anfang] = useState(stand)
+
+  function requestClose() {
+    if (stand !== anfang && !confirm('Änderungen verwerfen?')) return
+    onClose()
+  }
 
   function changeQty(id: number, delta: number) {
     setQty((prev) => ({ ...prev, [id]: Math.max(0, (prev[id] ?? 0) + delta) }))
@@ -144,11 +156,11 @@ export function BookingModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <Dialog label={editing ? 'Buchung bearbeiten' : 'Neue Buchung'} onClose={requestClose} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-4xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="font-bold">{editing ? 'Buchung bearbeiten' : 'Neue Buchung'}</h2>
-          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100" type="button" aria-label="Schließen">
+          <button onClick={requestClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
@@ -181,15 +193,17 @@ export function BookingModal({
                 ))}
               </select>
             </Field>
-            <div className="grid grid-cols-3 gap-2">
-              <Field label="Datum">
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="input"
-                />
-              </Field>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="col-span-2 sm:col-span-1">
+                <Field label="Datum">
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="input"
+                  />
+                </Field>
+              </div>
               <Field label="Von">
                 <input
                   type="time"
@@ -325,7 +339,7 @@ export function BookingModal({
         </div>
 
         <div className="flex justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800">
-          <button onClick={onClose} className="btn-secondary">
+          <button onClick={requestClose} className="btn-secondary">
             Abbrechen
           </button>
           <button onClick={handleSave} disabled={saving} className="btn-primary">
@@ -333,7 +347,7 @@ export function BookingModal({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   )
 }
 
