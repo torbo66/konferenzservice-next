@@ -3,6 +3,7 @@
 import { Dialog } from './dialog'
 import { useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { heuteIso } from '@/lib/datum'
 import type { Booking, BookingProduct, CostCenter, Product, Room } from '@/lib/types'
 
 interface Props {
@@ -31,7 +32,7 @@ export function BookingModal({
   const supabase = createClient()
   const [room, setRoom] = useState(editing?.room ?? rooms[0]?.name ?? '')
   const [costcenter, setCostcenter] = useState(editing?.costcenter ?? costcenters[0]?.name ?? '')
-  const [date, setDate] = useState(editing?.date ?? new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(editing?.date ?? heuteIso())
   const [timeFrom, setTimeFrom] = useState(editing?.time_from?.slice(0, 5) ?? '')
   const [timeTo, setTimeTo] = useState(editing?.time_to?.slice(0, 5) ?? '')
   const [note, setNote] = useState(editing?.note ?? '')
@@ -51,6 +52,8 @@ export function BookingModal({
     Object.entries(qty).filter(([, q]) => q > 0),
   ])
   const [anfang] = useState(stand)
+
+  const zeitFehler = timeFrom && timeTo && timeTo <= timeFrom ? '"Bis" muss nach "Von" liegen.' : ''
 
   function requestClose() {
     if (stand !== anfang && !confirm('Änderungen verwerfen?')) return
@@ -104,6 +107,7 @@ export function BookingModal({
       setError('Bitte eine gültige Teilnehmerzahl (mind. 1) angeben.')
       return
     }
+    if (zeitFehler) return // Hinweis steht schon unter den Zeitfeldern
     const bookingProducts: BookingProduct[] = Object.entries(qty)
       .filter(([, q]) => q > 0)
       .map(([id, q]) => ({ id: Number(id), qty: q }))
@@ -221,6 +225,11 @@ export function BookingModal({
                 />
               </Field>
             </div>
+            {zeitFehler && (
+              <div role="alert" className="text-red-700 dark:text-red-400 text-xs">
+                {zeitFehler}
+              </div>
+            )}
             <Field label="Teilnehmer">
               <input
                 type="number"

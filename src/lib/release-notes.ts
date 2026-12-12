@@ -15,6 +15,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.11',
+    date: '12.12.2026',
+    changes: [
+      'Eine Buchung lässt sich nicht mehr speichern, wenn "Bis" nicht nach "Von" liegt.',
+      'Kurz nach Mitternacht ist als Datum jetzt der richtige Tag vorbelegt, auch im Namen der CSV-Datei.',
+    ],
+  },
+  {
     version: '2.2.10',
     date: '12.12.2026',
     changes: [

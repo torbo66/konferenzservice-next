@@ -1,5 +1,6 @@
 'use client'
 
+import { heuteIso } from '@/lib/datum'
 import type { Booking } from '@/lib/types'
 
 export function CsvExportButton({ bookings }: { bookings: Booking[] }) {
@@ -33,7 +34,7 @@ export function CsvExportButton({ bookings }: { bookings: Booking[] }) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `buchungen_${new Date().toISOString().slice(0, 10)}.csv`
+    a.download = `buchungen_${heuteIso()}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
