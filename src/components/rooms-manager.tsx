@@ -113,13 +113,13 @@ export function RoomsManager({
         <div className="flex gap-2 mb-4 flex-wrap">
           <input
             type="text"
-            value={name}
+            aria-label="Raumname" value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Raumname"
             className="input flex-1 min-w-[160px]"
           />
           <select
-            value={locationId}
+            aria-label="Standort" value={locationId}
             onChange={(e) => setLocationId(e.target.value)}
             className="input w-auto max-w-[220px]"
           >
@@ -130,7 +130,7 @@ export function RoomsManager({
               </option>
             ))}
           </select>
-          <button className="btn-primary" onClick={addRoom}>
+          <button className="btn-primary" onClick={addRoom} aria-label="Raum hinzufügen">
             +
           </button>
         </div>
@@ -138,7 +138,7 @@ export function RoomsManager({
         <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
+            <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium">Raum</th>
               <th className="py-2 font-medium">Standort</th>
               <th className="py-2 font-medium">Aktionen</th>
@@ -151,7 +151,7 @@ export function RoomsManager({
                   {editingId === r.id ? (
                     <input
                       autoFocus
-                      value={editValue}
+                      aria-label="Neuer Raumname" value={editValue}
                       onChange={(e) => setEditValue(e.target.value)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') confirmRename(r)
@@ -166,7 +166,7 @@ export function RoomsManager({
                 </td>
                 <td className="py-2">
                   <select
-                    value={r.location_id ?? ''}
+                    aria-label={`Standort von ${r.name}`} value={r.location_id ?? ''}
                     onChange={(e) => updateRoomLocation(r, e.target.value)}
                     className="input w-auto min-w-[150px]"
                   >
@@ -181,19 +181,19 @@ export function RoomsManager({
                 <td className="py-2 flex gap-1.5">
                   {editingId === r.id ? (
                     <>
-                      <button className="btn-secondary" onClick={() => confirmRename(r)} disabled={renaming}>
+                      <button className="btn-secondary" onClick={() => confirmRename(r)} disabled={renaming} aria-label="Speichern">
                         ✓
                       </button>
-                      <button className="btn-secondary" onClick={cancelEdit} disabled={renaming}>
+                      <button className="btn-secondary" onClick={cancelEdit} disabled={renaming} aria-label="Abbrechen">
                         ✕
                       </button>
                     </>
                   ) : (
                     <>
-                      <button className="btn-secondary" onClick={() => startEdit(r)}>
+                      <button className="btn-secondary" onClick={() => startEdit(r)} aria-label={`${r.name} umbenennen`}>
                         ✎
                       </button>
-                      <button className="btn-danger" onClick={() => removeRoom(r)}>
+                      <button className="btn-danger" onClick={() => removeRoom(r)} aria-label={`${r.name} löschen`}>
                         ✕
                       </button>
                     </>
@@ -203,7 +203,7 @@ export function RoomsManager({
             ))}
             {rooms.length === 0 && (
               <tr>
-                <td colSpan={3} className="py-6 text-center text-neutral-400 dark:text-neutral-600">
+                <td colSpan={3} className="py-6 text-center text-neutral-600 dark:text-neutral-400">
                   Noch keine Räume angelegt.
                 </td>
               </tr>

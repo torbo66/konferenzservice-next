@@ -92,17 +92,16 @@ export function DatePicker({
         className="input w-auto flex items-center gap-2 text-left"
       >
         <span>{value ? formatDisplay(value) : placeholder}</span>
-        <span className="text-neutral-500 dark:text-neutral-500">📅</span>
+        <span className="text-neutral-500 dark:text-neutral-400">📅</span>
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded shadow-lg p-3 w-64">
+        <div className="absolute z-50 mt-1 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded shadow-lg p-3 w-72">
           <div className="flex items-center justify-between mb-2">
             <button
               type="button"
               onClick={() => goToMonth(-1)}
-              className="w-6 h-6 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-            >
+              className="w-11 h-11 md:w-7 md:h-7 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400" aria-label="Vorheriger Monat">
               ‹
             </button>
             <span className="text-sm font-medium">
@@ -111,15 +110,14 @@ export function DatePicker({
             <button
               type="button"
               onClick={() => goToMonth(1)}
-              className="w-6 h-6 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-            >
+              className="w-11 h-11 md:w-7 md:h-7 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400" aria-label="Nächster Monat">
               ›
             </button>
           </div>
 
           <div className="grid grid-cols-7 gap-0.5 mb-1">
             {WEEKDAYS.map((w) => (
-              <div key={w} className="text-center text-[10px] uppercase text-neutral-500 dark:text-neutral-500 py-1">
+              <div key={w} className="text-center text-[10px] uppercase text-neutral-500 dark:text-neutral-400 py-1">
                 {w}
               </div>
             ))}
@@ -154,7 +152,7 @@ export function DatePicker({
             <button type="button" onClick={selectToday} className="text-xs text-lime-700 dark:text-lime-400">
               Heute
             </button>
-            <button type="button" onClick={clear} className="text-xs text-neutral-500 dark:text-neutral-500">
+            <button type="button" onClick={clear} className="text-xs text-neutral-500 dark:text-neutral-400">
               Zurücksetzen
             </button>
           </div>

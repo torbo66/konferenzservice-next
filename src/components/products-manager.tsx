@@ -136,7 +136,7 @@ export function ProductsManager({
       <div className="p-4">
         <input
           type="text"
-          value={search}
+          aria-label="Produkte suchen" value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Suche nach Name, PLU oder Kategorie..."
           className="input w-full mb-3"
@@ -144,7 +144,7 @@ export function ProductsManager({
         <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800">
+            <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800">
               <th className="py-2 font-medium">PLU</th>
               <th className="py-2 font-medium">Name</th>
               <th className="py-2 font-medium">Kategorie</th>
@@ -157,7 +157,7 @@ export function ProductsManager({
           <tbody>
             {filteredProducts.map((p) => (
               <tr key={p.id} className="border-b border-neutral-100 dark:border-neutral-900">
-                <td className="py-2 font-mono text-xs text-neutral-600 dark:text-neutral-500">{p.plu}</td>
+                <td className="py-2 font-mono text-xs text-neutral-600 dark:text-neutral-400">{p.plu}</td>
                 <td className="py-2">{p.name}</td>
                 <td className="py-2">{p.category}</td>
                 <td className="py-2 text-neutral-500 dark:text-neutral-400">{p.unit}</td>
@@ -168,16 +168,16 @@ export function ProductsManager({
                       Inaktiv
                     </span>
                   ) : (
-                    <span className="text-xs px-2 py-0.5 rounded bg-lime-500/20 text-lime-700 dark:text-lime-400">
+                    <span className="text-xs px-2 py-0.5 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
                       Aktiv
                     </span>
                   )}
                 </td>
                 <td className="py-2 flex gap-1.5">
-                  <button className="btn-secondary" onClick={() => openEdit(p)}>
+                  <button className="btn-secondary" onClick={() => openEdit(p)} aria-label={`${p.name} bearbeiten`}>
                     ✎
                   </button>
-                  <button className="btn-danger" onClick={() => remove(p)}>
+                  <button className="btn-danger" onClick={() => remove(p)} aria-label={`${p.name} löschen`}>
                     ✕
                   </button>
                 </td>
@@ -185,7 +185,7 @@ export function ProductsManager({
             ))}
             {filteredProducts.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-6 text-center text-neutral-400 dark:text-neutral-600">
+                <td colSpan={7} className="py-6 text-center text-neutral-600 dark:text-neutral-400">
                   {products.length === 0
                     ? 'Noch keine Produkte angelegt.'
                     : 'Keine Treffer für diese Suche.'}
@@ -205,7 +205,7 @@ export function ProductsManager({
           <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-md">
             <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
               <h2 className="font-bold">{editing ? 'Produkt bearbeiten' : 'Produkt hinzufügen'}</h2>
-              <button onClick={() => setModalOpen(false)} className="text-neutral-500 dark:text-neutral-400">
+              <button onClick={() => setModalOpen(false)} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400" type="button" aria-label="Schließen">
                 ✕
               </button>
             </div>
@@ -259,9 +259,9 @@ export function ProductsManager({
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">{label}</label>
+    <label className="block">
+      <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">{label}</span>
       {children}
-    </div>
+    </label>
   )
 }

@@ -50,7 +50,7 @@ export function PasswordModal({
             </button>
           </div>
 
-          <div className="text-xs text-neutral-600 dark:text-neutral-500">
+          <div className="text-xs text-neutral-600 dark:text-neutral-400">
             Dieses Passwort wird nur jetzt angezeigt und lässt sich später nicht mehr auslesen. Gib
             es dem Nutzer weiter. Beim nächsten Anmelden muss er es selbst ändern.
           </div>

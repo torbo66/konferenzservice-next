@@ -69,52 +69,52 @@ export default function PasswortAendernPage() {
     <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 px-4">
       <div className="w-full max-w-sm">
         <h1 className="text-xl font-bold mb-1">Passwort ändern</h1>
-        <p className="text-xs text-neutral-600 dark:text-neutral-500 font-mono mb-8">
+        <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono mb-8">
           {'// Erforderlich vor dem ersten Zugriff'}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-              Aktuelles Passwort
-            </label>
-            <input
+            <label className="block">
+              <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">Aktuelles Passwort</span>
+              <input
               type="password"
               value={current}
               onChange={(e) => setCurrent(e.target.value)}
               autoComplete="current-password"
               className="w-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-lime-400"
             />
-            <div className="text-xs text-neutral-600 dark:text-neutral-500 mt-1">
+            </label>
+            <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
               Das Passwort, mit dem du dich gerade angemeldet hast.
             </div>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-              Neues Passwort
-            </label>
-            <input
+            <label className="block">
+              <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">Neues Passwort</span>
+              <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               className="w-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-lime-400"
             />
+            </label>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-              Wiederholen
-            </label>
-            <input
+            <label className="block">
+              <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">Wiederholen</span>
+              <input
               type="password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               autoComplete="new-password"
               className="w-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-lime-400"
             />
+            </label>
           </div>
 
-          <div className="text-xs text-neutral-600 dark:text-neutral-500">{PASSWORD_RULE_TEXT}</div>
+          <div className="text-xs text-neutral-600 dark:text-neutral-400">{PASSWORD_RULE_TEXT}</div>
 
           {error && (
             <div className="text-red-600 dark:text-red-500 text-xs font-mono">{error}</div>

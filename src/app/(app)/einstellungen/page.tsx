@@ -36,7 +36,7 @@ export default async function EinstellungenPage() {
         </div>
         <div className="p-4">
           <CsvExportButton bookings={bookings} />
-          <div className="text-xs text-neutral-600 dark:text-neutral-500 mt-3">
+          <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-3">
             Daten werden in Supabase gespeichert und sind für alle Nutzer verfügbar.
           </div>
         </div>

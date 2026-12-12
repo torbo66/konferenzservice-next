@@ -8,8 +8,8 @@ const STATUS_LABEL: Record<string, string> = {
 }
 const STATUS_CLASS: Record<string, string> = {
   pending: 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200',
-  active: 'bg-lime-500/20 text-lime-700 dark:text-lime-400',
-  done: 'bg-blue-500/20 text-blue-400',
+  active: 'bg-lime-500/20 text-lime-800 dark:text-lime-400',
+  done: 'bg-blue-500/20 text-blue-800 dark:text-blue-400',
   billed: 'bg-neutral-300 dark:bg-neutral-600 text-neutral-700 dark:text-neutral-300',
 }
 
@@ -18,6 +18,9 @@ export function nextStatus(s: string) {
 }
 export function nextStatusLabel(s: string) {
   return s === 'pending' ? '▶ Starten' : s === 'active' ? '■ Beenden' : s === 'done' ? '€ Abrechnen' : ''
+}
+export function previousStatus(s: string) {
+  return s === 'active' ? 'pending' : s === 'done' ? 'active' : null
 }
 export function roomLocationName(rooms: Room[], locations: { id: number; name: string }[], roomName: string) {
   const r = rooms.find((x) => x.name === roomName)
@@ -33,6 +36,7 @@ export function BookingRow({
   compact,
   onEdit,
   onAdvanceStatus,
+  onRevertStatus,
   onDelete,
   onPrint,
 }: {
@@ -43,6 +47,7 @@ export function BookingRow({
   compact: boolean
   onEdit: (b: Booking) => void
   onAdvanceStatus: (b: Booking) => void
+  onRevertStatus: (b: Booking) => void
   onDelete: (b: Booking) => void
   onPrint: (b: Booking) => void
 }) {
@@ -55,24 +60,34 @@ export function BookingRow({
   const actions = (
     <div className="flex gap-1.5">
       {!locked && (
-        <button className="btn-secondary" onClick={() => onEdit(b)}>
+        <button className="btn-secondary" onClick={() => onEdit(b)} aria-label="Buchung bearbeiten">
           ✎
         </button>
       )}
-      <button className="btn-secondary" onClick={() => onPrint(b)}>
+      <button className="btn-secondary" onClick={() => onPrint(b)} aria-label="Buchung drucken">
         🖶
       </button>
+      {previousStatus(b.status) && (
+        <button
+          className="btn-secondary whitespace-nowrap"
+          aria-label={`Status zurück auf ${STATUS_LABEL[previousStatus(b.status)!]}`}
+          title={`Zurück auf ${STATUS_LABEL[previousStatus(b.status)!]}`}
+          onClick={() => onRevertStatus(b)}
+        >
+          ↩ Zurück
+        </button>
+      )}
       {!locked && b.status !== 'billed' && (
         <button className="btn-secondary" onClick={() => onAdvanceStatus(b)}>
           {nextStatusLabel(b.status)}
         </button>
       )}
       {!locked && (
-        <button className="btn-danger" onClick={() => onDelete(b)}>
+        <button className="btn-danger" onClick={() => onDelete(b)} aria-label="Buchung löschen">
           ✕
         </button>
       )}
-      {locked && <span className="text-xs text-neutral-600 dark:text-neutral-500 self-center">🔒 gesperrt</span>}
+      {locked && <span className="text-xs text-neutral-600 dark:text-neutral-400 self-center">🔒 gesperrt</span>}
     </div>
   )
 
@@ -99,7 +114,7 @@ export function BookingRow({
 
   return (
     <tr className="border-b border-neutral-200 dark:border-neutral-800">
-      <td className="py-2 px-2 font-mono text-xs text-neutral-600 dark:text-neutral-500">#{b.id}</td>
+      <td className="py-2 px-2 font-mono text-xs text-neutral-600 dark:text-neutral-400">#{b.id}</td>
       <td className="py-2 px-2">{b.room}</td>
       <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{loc}</td>
       <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{b.date}</td>

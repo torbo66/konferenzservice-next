@@ -148,7 +148,7 @@ export function BookingModal({
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-4xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="font-bold">{editing ? 'Buchung bearbeiten' : 'Neue Buchung'}</h2>
-          <button onClick={onClose} className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100">
+          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
@@ -226,11 +226,11 @@ export function BookingModal({
             </Field>
 
             <div className="border border-neutral-200 dark:border-neutral-800 rounded p-3">
-              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-500 mb-2">
+              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-2">
                 Ausgewählte Produkte ({addedProducts.reduce((s, x) => s + x.qty, 0)})
               </div>
               {addedProducts.length === 0 ? (
-                <div className="text-xs text-neutral-400 dark:text-neutral-600">Noch keine Produkte ausgewählt.</div>
+                <div className="text-xs text-neutral-600 dark:text-neutral-400">Noch keine Produkte ausgewählt.</div>
               ) : (
                 <div className="space-y-1">
                   {addedProducts.map(({ product, qty: q }) => (
@@ -253,7 +253,7 @@ export function BookingModal({
           <div>
             <div className="flex gap-2 mb-3">
               <select
-                value={filter}
+                aria-label="Produktkategorie" value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 className="input flex-1"
               >
@@ -268,14 +268,14 @@ export function BookingModal({
               <input
                 type="text"
                 placeholder="Suche..."
-                value={search}
+                aria-label="Produkt suchen" value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="input flex-1"
               />
             </div>
             <div className="space-y-1 max-h-[420px] overflow-y-auto">
               {visibleProducts.length === 0 ? (
-                <div className="text-xs text-neutral-400 dark:text-neutral-600 py-4 text-center">
+                <div className="text-xs text-neutral-600 dark:text-neutral-400 py-4 text-center">
                   Keine Produkte gefunden.
                 </div>
               ) : (
@@ -290,13 +290,15 @@ export function BookingModal({
                       <div className="flex items-center gap-2 min-w-0">
                         <button
                           onClick={() => toggleFavorite(p.id)}
-                          className={isFav ? 'text-amber-400' : 'text-neutral-300 dark:text-neutral-700'}
+                          aria-label={`${p.name} als Favorit`}
+                          aria-pressed={isFav}
+                          className={`w-11 h-11 md:w-7 md:h-7 shrink-0 ` + (isFav ? 'text-amber-400' : 'text-neutral-500 dark:text-neutral-400')}
                         >
                           {isFav ? '★' : '☆'}
                         </button>
                         <div className="min-w-0">
                           <div className="text-sm truncate">{p.name}</div>
-                          <div className="text-xs text-neutral-600 dark:text-neutral-500">
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
                             {p.category} · {p.price.toFixed(2)} € / {p.unit}
                           </div>
                         </div>
@@ -304,15 +306,13 @@ export function BookingModal({
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => changeQty(p.id, -1)}
-                          className="w-7 h-7 border border-neutral-300 dark:border-neutral-700 rounded"
-                        >
+                          className="w-7 h-7 border border-neutral-300 dark:border-neutral-700 rounded" aria-label={`${p.name}: weniger`}>
                           −
                         </button>
                         <div className="w-6 text-center font-mono">{q}</div>
                         <button
                           onClick={() => changeQty(p.id, 1)}
-                          className="w-7 h-7 border border-neutral-300 dark:border-neutral-700 rounded"
-                        >
+                          className="w-7 h-7 border border-neutral-300 dark:border-neutral-700 rounded" aria-label={`${p.name}: mehr`}>
                           +
                         </button>
                       </div>
@@ -339,11 +339,9 @@ export function BookingModal({
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-        {label}
-      </label>
+    <label className="block">
+      <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">{label}</span>
       {children}
-    </div>
+    </label>
   )
 }

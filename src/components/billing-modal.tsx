@@ -69,17 +69,17 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="font-bold">Abrechnung erfassen</h2>
-          <button onClick={onClose} className="text-neutral-500 dark:text-neutral-400">
+          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-5">
-          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-500 mb-4">
+          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mb-4">
             #{booking.id} · {booking.room} · {booking.date} {booking.time_from?.slice(0, 5)}–
             {booking.time_to?.slice(0, 5)} · KST: {booking.costcenter}
           </div>
 
-          <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-2 text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-2">
+          <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-2 text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-2">
             <div>Produkt</div>
             <div>Preis</div>
             <div>Bestellt</div>
@@ -88,7 +88,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
           </div>
 
           {lines.length === 0 ? (
-            <div className="text-neutral-400 dark:text-neutral-600 text-sm py-4">Keine Produkte.</div>
+            <div className="text-neutral-600 dark:text-neutral-400 text-sm py-4">Keine Produkte.</div>
           ) : (
             lines.map(({ ordered, product }) => {
               const c = Math.min(ordered.qty, Math.max(0, consumed[ordered.id] ?? 0))
@@ -105,6 +105,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
                       type="number"
                       min={0}
                       max={ordered.qty}
+                      aria-label={`Verbraucht: ${product!.name}`}
                       value={c}
                       disabled={readOnly}
                       onChange={(e) => setQty(ordered.id, ordered.qty, parseInt(e.target.value) || 0)}

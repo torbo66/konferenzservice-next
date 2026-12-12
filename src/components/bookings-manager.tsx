@@ -1,9 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import type { Booking, CostCenter, Location, Product, Profile, Room } from '@/lib/types'
-import { BookingRow, nextStatus } from './booking-row'
+import { BookingRow, nextStatus, previousStatus } from './booking-row'
+import { deleteBooking, setBookingStatus } from '@/lib/booking-actions'
 import { BookingModal } from './booking-modal'
 import { BookingPrintModal } from './booking-print-modal'
 import { DatePicker } from './date-picker'
@@ -31,8 +31,8 @@ export function BookingsManager({
   locations,
   mode,
 }: Props) {
-  const supabase = createClient()
   const [bookings, setBookings] = useState(initialBookings)
+  const [actionError, setActionError] = useState('')
   const [favorites, setFavorites] = useState(initialFavorites)
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Booking | null>(null)
@@ -90,10 +90,19 @@ export function BookingsManager({
       alert('Abrechnung folgt in einem späteren Ausbauschritt.')
       return
     }
-    const { error } = await supabase.from('bookings').update({ status }).eq('id', b.id)
-    if (!error) {
-      setBookings((prev) => prev.map((x) => (x.id === b.id ? { ...x, status } : x)))
-    }
+    await changeStatus(b, status)
+  }
+
+  async function changeStatus(b: Booking, status: Booking['status']) {
+    setActionError('')
+    const fehler = await setBookingStatus(b.id, status)
+    if (fehler) return setActionError(fehler)
+    setBookings((prev) => prev.map((x) => (x.id === b.id ? { ...x, status } : x)))
+  }
+
+  async function handleRevertStatus(b: Booking) {
+    const status = previousStatus(b.status)
+    if (status) await changeStatus(b, status)
   }
 
   async function handleDelete(b: Booking) {
@@ -101,11 +110,11 @@ export function BookingsManager({
       alert('Abgerechnete Buchungen können nur von Admins gelöscht werden.')
       return
     }
-    if (!confirm('Buchung löschen?')) return
-    const { error } = await supabase.from('bookings').delete().eq('id', b.id)
-    if (!error) {
-      setBookings((prev) => prev.filter((x) => x.id !== b.id))
-    }
+    if (!confirm(`Buchung ${b.room} am ${new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE')} löschen?`)) return
+    setActionError('')
+    const fehler = await deleteBooking(b.id)
+    if (fehler) return setActionError(fehler)
+    setBookings((prev) => prev.filter((x) => x.id !== b.id))
   }
 
   const headers =
@@ -116,7 +125,7 @@ export function BookingsManager({
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <div className="text-sm text-neutral-600 dark:text-neutral-500">{filtered.length} Buchung(en)</div>
+        <div className="text-sm text-neutral-600 dark:text-neutral-400">{filtered.length} Buchung(en)</div>
         <button className="btn-primary" onClick={openCreate}>
           + Neue Buchung
         </button>
@@ -125,7 +134,7 @@ export function BookingsManager({
       {mode === 'list' && (
         <div className="flex flex-wrap gap-2 mb-4">
           <DatePicker value={filterDate} onChange={setFilterDate} placeholder="Alle Daten" />
-          <select value={filterRoom} onChange={(e) => setFilterRoom(e.target.value)} className="input w-auto">
+          <select aria-label="Nach Raum filtern" value={filterRoom} onChange={(e) => setFilterRoom(e.target.value)} className="input w-auto">
             <option value="">Alle Räume</option>
             {rooms.map((r) => (
               <option key={r.id} value={r.name}>
@@ -133,7 +142,7 @@ export function BookingsManager({
               </option>
             ))}
           </select>
-          <select value={filterKs} onChange={(e) => setFilterKs(e.target.value)} className="input w-auto">
+          <select aria-label="Nach Kostenstelle filtern" value={filterKs} onChange={(e) => setFilterKs(e.target.value)} className="input w-auto">
             <option value="">Alle Kostenstellen</option>
             {costcenters.map((c) => (
               <option key={c.id} value={c.name}>
@@ -142,7 +151,7 @@ export function BookingsManager({
             ))}
           </select>
           <select
-            value={filterStatus}
+            aria-label="Nach Status filtern" value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
             className="input w-auto"
           >
@@ -155,10 +164,16 @@ export function BookingsManager({
         </div>
       )}
 
+      {actionError && (
+        <div role="alert" className="mb-3 text-sm text-red-700 dark:text-red-400">
+          {actionError}
+        </div>
+      )}
+
       <div className="border border-neutral-200 dark:border-neutral-800 rounded overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-500">
+            <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {headers.map((h) => (
                 <th key={h} className="py-2 px-2 font-medium">
                   {h}
@@ -169,7 +184,7 @@ export function BookingsManager({
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={headers.length} className="py-8 text-center text-neutral-400 dark:text-neutral-600">
+                <td colSpan={headers.length} className="py-8 text-center text-neutral-600 dark:text-neutral-400">
                   Keine Buchungen gefunden.
                 </td>
               </tr>
@@ -184,6 +199,7 @@ export function BookingsManager({
                   compact={mode === 'overview'}
                   onEdit={openEdit}
                   onAdvanceStatus={handleAdvanceStatus}
+                  onRevertStatus={handleRevertStatus}
                   onDelete={handleDelete}
                   onPrint={setPrintBooking}
                 />

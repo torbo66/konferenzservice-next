@@ -15,6 +15,19 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.9',
+    date: '12.12.2026',
+    changes: [
+      'Status lässt sich zurücknehmen: bei Buchungen "Starten" und "Beenden", im Service "Vorbereitet" und "Ausgeliefert".',
+      'Schlägt ein Statuswechsel oder das Löschen fehl, erscheint jetzt eine Meldung.',
+      'Vor dem Löschen einer Buchung werden Raum und Datum angezeigt.',
+      'Service: Die Karten lassen sich auch mit der Tastatur öffnen.',
+      'Besser lesbare Schrift bei Status, Hinweisen und leeren Listen.',
+      'Größere Knöpfe zum Bearbeiten, Löschen, Schließen und Blättern, vor allem am Handy.',
+      'Vorlesefunktion: Felder und Symbol-Knöpfe haben jetzt Namen.',
+    ],
+  },
+  {
     version: '2.2.8',
     date: '11.12.2026',
     changes: [

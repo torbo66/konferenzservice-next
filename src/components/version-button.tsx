@@ -29,7 +29,7 @@ export function VersionButton({ layout = 'block' }: { layout?: 'block' | 'inline
         className={
           layout === 'inline'
             ? 'text-[10px] font-mono text-neutral-500 underline decoration-dotted hover:text-lime-700 dark:hover:text-lime-400'
-            : 'mt-1 block text-left text-[10px] font-mono text-neutral-500 dark:text-neutral-500 underline decoration-dotted hover:text-lime-700 dark:hover:text-lime-400'
+            : 'mt-1 block text-left text-[10px] font-mono text-neutral-500 dark:text-neutral-400 underline decoration-dotted hover:text-lime-700 dark:hover:text-lime-400'
         }
       >
         {layout === 'inline' ? (
@@ -69,7 +69,7 @@ export function VersionButton({ layout = 'block' }: { layout?: 'block' | 'inline
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Schließen"
-                className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 text-lg leading-none px-2"
+                className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 text-lg leading-none w-11 h-11 md:w-7 md:h-7"
               >
                 ×
               </button>

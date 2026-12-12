@@ -47,13 +47,13 @@ export function QuickSelectManager({
         Schnellauswahl
       </div>
       <div className="p-4">
-        <div className="text-xs text-neutral-600 dark:text-neutral-500 mb-3">
+        <div className="text-xs text-neutral-600 dark:text-neutral-400 mb-3">
           Produkte im Buchungsdialog als fixer Block oben.
           {!editable && ' Nur Admins können dies ändern.'}
         </div>
         {editable && (
           <div className="flex gap-2 mb-3">
-            <select value={toAdd} onChange={(e) => setToAdd(e.target.value)} className="input flex-1 max-w-xs">
+            <select aria-label="Produkt für Schnellauswahl" value={toAdd} onChange={(e) => setToAdd(e.target.value)} className="input flex-1 max-w-xs">
               <option value="">— Produkt wählen —</option>
               {available.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -78,17 +78,16 @@ export function QuickSelectManager({
                 <span>{p.name}</span>
                 {editable && (
                   <div className="flex gap-1">
-                    <button className="btn-secondary" onClick={() => move(id, -1)} disabled={i === 0}>
+                    <button className="btn-secondary" onClick={() => move(id, -1)} disabled={i === 0} aria-label="Nach oben">
                       ↑
                     </button>
                     <button
                       className="btn-secondary"
                       onClick={() => move(id, 1)}
-                      disabled={i === quickSelect.length - 1}
-                    >
+                      disabled={i === quickSelect.length - 1} aria-label="Nach unten">
                       ↓
                     </button>
-                    <button className="btn-danger" onClick={() => remove(id)}>
+                    <button className="btn-danger" onClick={() => remove(id)} aria-label="Aus Schnellauswahl entfernen">
                       ✕
                     </button>
                   </div>
@@ -97,7 +96,7 @@ export function QuickSelectManager({
             )
           })}
           {quickSelect.length === 0 && (
-            <div className="text-xs text-neutral-400 dark:text-neutral-600">Keine Schnellauswahl konfiguriert.</div>
+            <div className="text-xs text-neutral-600 dark:text-neutral-400">Keine Schnellauswahl konfiguriert.</div>
           )}
         </div>
       </div>

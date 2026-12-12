@@ -25,13 +25,13 @@ export function BookingPrintModal({
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col print:bg-white print:text-black print:border-0">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 print:hidden">
           <h2 className="font-bold">{booking.room}</h2>
-          <button onClick={onClose} className="text-neutral-500 dark:text-neutral-400">
+          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-5 print-area">
           <div className="text-lg font-bold mb-1">{booking.room}</div>
-          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-500 mb-4">
+          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mb-4">
             #{booking.id} · {roomLocationName(rooms, locations, booking.room)} · {booking.date}{' '}
             {booking.time_from?.slice(0, 5)}–{booking.time_to?.slice(0, 5)}
           </div>
@@ -43,14 +43,14 @@ export function BookingPrintModal({
 
           {booking.note && (
             <div className="mb-4">
-              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-500 mb-1">Bemerkung</div>
+              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-1">Bemerkung</div>
               <div className="text-sm">{booking.note}</div>
             </div>
           )}
 
-          <div className="text-xs uppercase text-neutral-600 dark:text-neutral-500 mb-2">Produkte</div>
+          <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-2">Produkte</div>
           {lines.length === 0 ? (
-            <div className="text-sm text-neutral-400 dark:text-neutral-600">Keine Produkte in dieser Buchung.</div>
+            <div className="text-sm text-neutral-600 dark:text-neutral-400">Keine Produkte in dieser Buchung.</div>
           ) : (
             lines.map(({ ordered, product }) => (
               <div
@@ -81,7 +81,7 @@ export function BookingPrintModal({
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] uppercase text-neutral-600 dark:text-neutral-500 mb-0.5">{label}</div>
+      <div className="text-[11px] uppercase text-neutral-600 dark:text-neutral-400 mb-0.5">{label}</div>
       <div className="font-semibold">{value}</div>
     </div>
   )

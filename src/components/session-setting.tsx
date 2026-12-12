@@ -24,10 +24,9 @@ export function SessionSetting({ initialTimeout, editable }: { initialTimeout: n
         Sitzung
       </div>
       <div className="p-4">
-        <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-          Automatische Abmeldung nach (Minuten)
-        </label>
-        <input
+        <label className="block">
+          <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">Automatische Abmeldung nach (Minuten)</span>
+          <input
           type="number"
           min={1}
           max={480}
@@ -36,7 +35,8 @@ export function SessionSetting({ initialTimeout, editable }: { initialTimeout: n
           onChange={(e) => handleChange(parseInt(e.target.value) || 30)}
           className="input max-w-xs"
         />
-        <div className="text-xs text-neutral-600 dark:text-neutral-500 mt-2">
+        </label>
+        <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
           Standard: 30 Minuten. Aktivität verlängert die Sitzung automatisch.
           {!editable && ' Nur Admins können dies ändern.'}
           {saved && <span className="text-lime-700 dark:text-lime-400 ml-2">Gespeichert</span>}

@@ -96,7 +96,7 @@ export function PasswordChangeSetting({ email }: { email: string }) {
         <Field label="Neues Passwort" value={next} onChange={setNext} autoComplete="new-password" />
         <Field label="Neues Passwort wiederholen" value={repeat} onChange={setRepeat} autoComplete="new-password" />
 
-        <div className="text-xs text-neutral-600 dark:text-neutral-500">{PASSWORD_RULE_TEXT}</div>
+        <div className="text-xs text-neutral-600 dark:text-neutral-400">{PASSWORD_RULE_TEXT}</div>
 
         {message && (
           <div
@@ -129,16 +129,16 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
-        {label}
-      </label>
-      <input
+      <label className="block">
+        <span className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">{label}</span>
+        <input
         type="password"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         autoComplete={autoComplete}
         className="input"
       />
+      </label>
     </div>
   )
 }

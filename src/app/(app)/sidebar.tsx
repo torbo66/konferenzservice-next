@@ -62,7 +62,7 @@ export function Sidebar({
           ) : (
             <div
               key={item.label}
-              className="flex items-center justify-between px-3 py-2 rounded text-sm text-neutral-400 dark:text-neutral-600 cursor-not-allowed"
+              className="flex items-center justify-between px-3 py-2 rounded text-sm text-neutral-600 dark:text-neutral-400 cursor-not-allowed"
               title="Noch nicht verfügbar"
             >
               {item.label}
@@ -74,7 +74,7 @@ export function Sidebar({
         )}
       </nav>
 
-      <div className="px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-500 font-mono">
+      <div className="px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400 font-mono">
         {displayName} ({role}) · {locationLabel}
         <div className="mt-2 flex items-center gap-2">
           <LogoutButton />

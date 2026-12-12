@@ -68,7 +68,7 @@ export function ServiceDetailModal({
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col print:bg-white print:text-black print:border-0">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 print:border-black">
           <h2 className="font-bold">{booking.room}</h2>
-          <button onClick={onClose} className="text-neutral-500 dark:text-neutral-400 print:hidden">
+          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400 print:hidden" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
@@ -77,7 +77,7 @@ export function ServiceDetailModal({
             <span className="text-xs px-2 py-1 rounded bg-neutral-200 dark:bg-neutral-700">
               {STATUS_LABEL[booking.status] ?? booking.status}
             </span>
-            <span className="text-xs px-2 py-1 rounded bg-lime-500/20 text-lime-700 dark:text-lime-400">
+            <span className="text-xs px-2 py-1 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
               {DELIVERY_LABEL[deliveryStatus]}
             </span>
           </div>
@@ -92,14 +92,14 @@ export function ServiceDetailModal({
 
           {booking.note && (
             <div className="mb-4">
-              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-500 mb-1">Bemerkung</div>
+              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-1">Bemerkung</div>
               <div className="text-sm">{booking.note}</div>
             </div>
           )}
 
-          <div className="text-xs uppercase text-neutral-600 dark:text-neutral-500 mb-2">Produkte</div>
+          <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-2">Produkte</div>
           {lines.length === 0 ? (
-            <div className="text-sm text-neutral-400 dark:text-neutral-600">Keine Produkte in dieser Buchung.</div>
+            <div className="text-sm text-neutral-600 dark:text-neutral-400">Keine Produkte in dieser Buchung.</div>
           ) : (
             lines.map(({ ordered, product }) => (
               <div
@@ -119,13 +119,23 @@ export function ServiceDetailModal({
           <div className="px-5 pb-2 text-xs text-red-600 dark:text-red-500 print:hidden">{fehler}</div>
         )}
 
-        <div className="flex justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 print:hidden">
+        <div className="flex flex-wrap justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 print:hidden">
           <button className="btn-secondary" onClick={print}>
             Drucken
           </button>
           <button className="btn-secondary" onClick={onClose}>
             Schließen
           </button>
+          {deliveryStatus === 'vorbereitet' && (
+            <button className="btn-secondary" onClick={() => advance('offen')} disabled={saving}>
+              ↩ Offen
+            </button>
+          )}
+          {deliveryStatus === 'ausgeliefert' && (
+            <button className="btn-secondary" onClick={() => advance('vorbereitet')} disabled={saving}>
+              ↩ Nicht ausgeliefert
+            </button>
+          )}
           {deliveryStatus === 'offen' && (
             <button className="btn-primary" onClick={() => advance('vorbereitet')} disabled={saving}>
               Vorbereitet
@@ -145,7 +155,7 @@ export function ServiceDetailModal({
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] uppercase text-neutral-600 dark:text-neutral-500 mb-0.5">{label}</div>
+      <div className="text-[11px] uppercase text-neutral-600 dark:text-neutral-400 mb-0.5">{label}</div>
       <div className="font-semibold">{value}</div>
     </div>
   )

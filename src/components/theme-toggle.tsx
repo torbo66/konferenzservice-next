@@ -23,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 border border-neutral-300 dark:border-neutral-700 rounded w-6 h-6 flex items-center justify-center text-xs font-mono shrink-0"
+      className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 border border-neutral-300 dark:border-neutral-700 rounded w-11 h-11 md:w-7 md:h-7 flex items-center justify-center text-xs font-mono shrink-0"
       title="Hell/Dunkel umschalten"
       aria-label="Hell/Dunkel umschalten"
     >

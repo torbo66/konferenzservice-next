@@ -172,7 +172,7 @@ export function ChipList({
         {items.length > 6 && (
           <input
             type="text"
-            value={search}
+            aria-label={`${title} suchen`} value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Suche..."
             className="input w-full mb-3"
@@ -181,13 +181,13 @@ export function ChipList({
         <div className="flex gap-2 mb-3">
           <input
             type="text"
-            value={value}
+            aria-label={placeholder} value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && add()}
             placeholder={placeholder}
             className="input flex-1"
           />
-          <button className="btn-primary" onClick={add} disabled={busy}>
+          <button className="btn-primary" onClick={add} disabled={busy} aria-label={`${title}: hinzufügen`}>
             +
           </button>
         </div>
@@ -200,7 +200,7 @@ export function ChipList({
               >
                 <input
                   autoFocus
-                  value={editValue}
+                  aria-label="Neuer Name" value={editValue}
                   onChange={(e) => setEditValue(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') confirmRename(i)
@@ -212,17 +212,15 @@ export function ChipList({
                 <button
                   onClick={() => confirmRename(i)}
                   disabled={renaming}
-                  className="w-5 h-5 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-lime-700 dark:text-lime-400"
-                  title="Speichern"
-                >
+                  className="w-11 h-11 md:w-7 md:h-7 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-lime-700 dark:text-lime-400"
+                  title="Speichern" aria-label="Speichern">
                   ✓
                 </button>
                 <button
                   onClick={cancelEdit}
                   disabled={renaming}
-                  className="w-5 h-5 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
-                  title="Abbrechen"
-                >
+                  className="w-11 h-11 md:w-7 md:h-7 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
+                  title="Abbrechen" aria-label="Abbrechen">
                   ✕
                 </button>
               </span>
@@ -234,23 +232,21 @@ export function ChipList({
                 {i.name}
                 <button
                   onClick={() => startEdit(i)}
-                  className="w-5 h-5 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
-                  title="Umbenennen"
-                >
+                  className="w-11 h-11 md:w-7 md:h-7 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
+                  title="Umbenennen" aria-label={`${i.name} umbenennen`}>
                   ✎
                 </button>
                 <button
                   onClick={() => remove(i)}
-                  className="w-5 h-5 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
-                  title="Löschen"
-                >
+                  className="w-11 h-11 md:w-7 md:h-7 rounded-full hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
+                  title="Löschen" aria-label={`${i.name} löschen`}>
                   ✕
                 </button>
               </span>
             )
           )}
           {filteredItems.length === 0 && (
-            <span className="text-xs text-neutral-400 dark:text-neutral-600">
+            <span className="text-xs text-neutral-600 dark:text-neutral-400">
               {items.length === 0 ? 'Noch keine Einträge.' : 'Keine Treffer für diese Suche.'}
             </span>
           )}

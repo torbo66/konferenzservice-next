@@ -61,20 +61,20 @@ export function ServiceConsumptionModal({
       <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="font-bold">Verbrauch erfassen</h2>
-          <button onClick={onClose} className="text-neutral-500 dark:text-neutral-400">
+          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400" type="button" aria-label="Schließen">
             ✕
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-5">
-          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-500 mb-4">
+          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mb-4">
             #{booking.id} · {booking.room} · {booking.date} {booking.time_from?.slice(0, 5)}–
             {booking.time_to?.slice(0, 5)} · {booking.participants ?? 1} Teilnehmer
           </div>
 
           {lines.length === 0 ? (
-            <div className="text-sm text-neutral-400 dark:text-neutral-600">Keine Produkte in dieser Buchung.</div>
+            <div className="text-sm text-neutral-600 dark:text-neutral-400">Keine Produkte in dieser Buchung.</div>
           ) : (
-            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-2 text-xs uppercase text-neutral-600 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-2">
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-2 text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-2">
               <div>Produkt</div>
               <div>Bestellt</div>
               <div>Verbraucht</div>
@@ -90,7 +90,7 @@ export function ServiceConsumptionModal({
               >
                 <div>
                   <div>{product!.name}</div>
-                  <div className="text-xs text-neutral-600 dark:text-neutral-500 font-mono">{product!.unit}</div>
+                  <div className="text-xs text-neutral-600 dark:text-neutral-400 font-mono">{product!.unit}</div>
                 </div>
                 <div className="font-mono text-xs">{ordered.qty}</div>
                 <div>
@@ -98,7 +98,7 @@ export function ServiceConsumptionModal({
                     type="number"
                     min={0}
                     max={ordered.qty}
-                    value={c}
+                    aria-label={`Verbraucht: ${product!.name}`} value={c}
                     onChange={(e) => setQty(ordered.id, ordered.qty, parseInt(e.target.value) || 0)}
                     className="input w-20"
                   />
