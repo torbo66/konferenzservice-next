@@ -15,6 +15,16 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.12',
+    date: '12.12.2026',
+    changes: [
+      'Die Service-Ansicht ist neu gestaltet: Umschalter für Liefern und Verbrauch, offene Buchungen nach Tagen, Uhrzeit vorn.',
+      'Buchungen öffnen sich als Blatt von unten, die Hauptaktion ist ein großer Knopf.',
+      'Den Verbrauch erfasst du mit Plus und Minus oder tippst die Zahl ein.',
+      'Die Rolle Service hat unten eine Leiste mit Symbolen.',
+    ],
+  },
+  {
     version: '2.2.11',
     date: '12.12.2026',
     changes: [

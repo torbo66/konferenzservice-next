@@ -23,6 +23,24 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Einstellungen', href: '/einstellungen', roles: ['admin', 'user', 'service'] },
 ]
 
+// Symbole der unteren Leiste, bisher nur für die drei Bereiche der Rolle Service.
+const SYMBOLE: Record<string, React.ReactNode> = {
+  '/kalender': (
+    <>
+      <rect x="3" y="5" width="20" height="18" rx="4" />
+      <path d="M3 11h20M8 2v5M18 2v5" />
+    </>
+  ),
+  '/service': <path d="M3 19a10 10 0 0 1 20 0zM2 23h22M13 9V6M11 6h4" />,
+  '/einstellungen': (
+    <>
+      <path d="M3 8h20M3 18h20" />
+      <circle cx="9" cy="8" r="3" fill="currentColor" />
+      <circle cx="17" cy="18" r="3" fill="currentColor" />
+    </>
+  ),
+}
+
 export function Sidebar({
   role,
   displayName,
@@ -105,12 +123,20 @@ export function Sidebar({
             <Link
               key={item.label}
               href={item.href}
-              className={`flex-1 min-w-[72px] px-2 py-3 text-center text-[11px] ${
+              aria-current={pathname === item.href ? 'page' : undefined}
+              className={`flex-1 min-w-[72px] px-2 text-center text-[11px] ${
+                role === 'service' ? 'flex flex-col items-center gap-0.5 pt-2 pb-3' : 'py-3'
+              } ${
                 pathname === item.href
                   ? 'text-lime-700 dark:text-lime-400 font-bold border-t-2 border-lime-600 -mt-px'
                   : 'text-neutral-600 dark:text-neutral-400'
               }`}
             >
+              {role === 'service' && (
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {SYMBOLE[item.href]}
+                </svg>
+              )}
               {item.label}
             </Link>
           ) : null

@@ -82,6 +82,121 @@ body {
   }
 }
 
+/* Service-Ansicht im Stil von iOS. Die Variablen gelten auch in ihren Blättern. */
+.ios,
+.ios-hintergrund {
+  --ios-grund: #f2f2f7;
+  --ios-zelle: #ffffff;
+  --ios-text2: #5c5c61;
+  --ios-linie: #d9d9de;
+  --ios-fuell: #e3e3e8;
+  --ios-wahl: #ffffff;
+  --ios-tint: #3f6b00;
+  --ios-offen: #8a4a00;
+  --ios-vor: #0055b3;
+  --ios-fertig: #1c6b2f;
+  --ios-fehler: #b3261e;
+  --ios-blatt: #f2f2f7;
+  --ios-karte: #ffffff;
+}
+.dark .ios,
+.dark .ios-hintergrund {
+  --ios-grund: #000000;
+  --ios-zelle: #1c1c1e;
+  --ios-text2: #aeaeb2;
+  --ios-linie: #38383a;
+  --ios-fuell: #2c2c2e;
+  --ios-wahl: #636366;
+  --ios-tint: #a3e635;
+  --ios-offen: #ffb340;
+  --ios-vor: #6cbaff;
+  --ios-fertig: #5cd67a;
+  --ios-fehler: #ff6961;
+  --ios-blatt: #1c1c1e;
+  --ios-karte: #2c2c2e;
+}
+main:has(.ios) {
+  background: #f2f2f7;
+}
+.dark main:has(.ios) {
+  background: #000000;
+}
+
+@layer components {
+  .ios-hintergrund {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgb(0 0 0 / 0.4);
+  }
+  .ios-blatt {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 32rem;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    background: var(--ios-blatt);
+    color: var(--foreground);
+    animation: ios-hoch 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @media (min-width: 640px) {
+    .ios-hintergrund {
+      align-items: center;
+      padding: 16px;
+    }
+    .ios-blatt {
+      border-radius: 22px;
+    }
+  }
+  .ios-karte {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ios-karte);
+  }
+  .ios-haupt {
+    min-height: 50px;
+    border-radius: 14px;
+    background: #a3e635;
+    color: #000;
+    font-weight: 600;
+  }
+  .ios-haupt:disabled {
+    opacity: 0.5;
+  }
+}
+@keyframes ios-hoch {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ios-blatt {
+    animation: none;
+  }
+}
+/* Gedruckt wird immer hell, auch aus dem Dunkelmodus. */
+@media print {
+  .ios-blatt {
+    animation: none;
+  }
+  body:has(.ios-hintergrund) {
+    background: #ffffff;
+  }
+  .ios-hintergrund,
+  .dark .ios-hintergrund {
+    --ios-text2: #404040;
+    --ios-linie: #bbbbbb;
+    --ios-karte: #ffffff;
+    --ios-offen: #000000;
+    --ios-vor: #000000;
+    --ios-fertig: #000000;
+  }
+}
+
 /* Druckzustand: sofortige Rückmeldung beim Antippen */
 @layer base {
   button:not(:disabled):active,

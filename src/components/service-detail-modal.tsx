@@ -5,14 +5,10 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Booking, Product } from '@/lib/types'
 import { roomLocationName } from './booking-row'
+import { LIEFERSTATUS } from './service-status'
 import type { Location, Room } from '@/lib/types'
 
 const STATUS_LABEL: Record<string, string> = { pending: 'Ausstehend', active: 'Aktiv' }
-const DELIVERY_LABEL: Record<string, string> = {
-  offen: 'Offen',
-  vorbereitet: 'Vorbereitet',
-  ausgeliefert: 'Ausgeliefert',
-}
 
 export function ServiceDetailModal({
   booking,
@@ -64,89 +60,83 @@ export function ServiceDetailModal({
     .map((p) => ({ ordered: p, product: products.find((x) => x.id === p.id) }))
     .filter((l) => l.product)
 
+  const st = LIEFERSTATUS[deliveryStatus]
+  const weiter = { offen: 'vorbereitet', vorbereitet: 'ausgeliefert' }[deliveryStatus]
+  const zurueck = { vorbereitet: 'offen', ausgeliefert: 'vorbereitet' }[deliveryStatus]
+
   return (
-    <Dialog label={booking.room} onClose={onClose} className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 print:static print:bg-white print:p-0">
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded w-full max-w-lg max-h-[90vh] flex flex-col print:bg-white print:text-black print:border-0">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 print:border-black">
-          <h2 className="font-bold">{booking.room}</h2>
-          <button onClick={onClose} className="w-11 h-11 md:w-7 md:h-7 shrink-0 text-neutral-500 dark:text-neutral-400 print:hidden" type="button" aria-label="Schließen">
-            ✕
+    <Dialog label={booking.room} onClose={onClose} className="ios-hintergrund print:static print:bg-white print:p-0">
+      <div className="ios-blatt print:max-h-none print:bg-white print:text-black">
+        <div className="flex items-center gap-2 px-4 pt-3 print:hidden">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-[22px] font-bold leading-tight">{booking.room}</h2>
+            <div className="text-[13px] text-(--ios-text2)">
+              {booking.time_from?.slice(0, 5)}–{booking.time_to?.slice(0, 5)} · {STATUS_LABEL[booking.status] ?? booking.status}
+            </div>
+          </div>
+          <button type="button" onClick={onClose} className="min-h-11 min-w-11 font-semibold text-(--ios-tint)">
+            Schließen
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-5 print-area">
-          <div className="flex gap-2 mb-4">
-            <span className="text-xs px-2 py-1 rounded bg-neutral-200 dark:bg-neutral-700">
-              {STATUS_LABEL[booking.status] ?? booking.status}
-            </span>
-            <span className="text-xs px-2 py-1 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
-              {DELIVERY_LABEL[deliveryStatus]}
-            </span>
-          </div>
 
-          <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-            <Fact label="Standort" value={roomLocationName(rooms, locations, booking.room)} />
-            <Fact label="Datum" value={booking.date} />
-            <Fact label="Zeit" value={`${booking.time_from?.slice(0, 5)}–${booking.time_to?.slice(0, 5)}`} />
-            <Fact label="Teilnehmer" value={String(booking.participants ?? 1)} />
-            <Fact label="Kostenstelle" value={booking.costcenter} />
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 print-area">
+          <h2 className="hidden text-xl font-bold print:block">{booking.room}</h2>
+          <div className="px-4 pb-3 text-[13px] font-semibold" style={{ color: st.farbe }}>
+            <span aria-hidden="true">{st.zeichen} </span>
+            {st.text}
           </div>
 
           {booking.note && (
-            <div className="mb-4">
-              <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-1">Bemerkung</div>
-              <div className="text-sm">{booking.note}</div>
+            <div className="ios-karte mb-4 px-4 py-3 text-[15px]">
+              <div className="text-[13px] text-(--ios-text2)">Bemerkung</div>
+              {booking.note}
             </div>
           )}
 
-          <div className="text-xs uppercase text-neutral-600 dark:text-neutral-400 mb-2">Produkte</div>
-          {lines.length === 0 ? (
-            <div className="text-sm text-neutral-600 dark:text-neutral-400">Keine Produkte in dieser Buchung.</div>
-          ) : (
-            lines.map(({ ordered, product }) => (
-              <div
-                key={ordered.id}
-                className="flex justify-between py-2 border-b border-neutral-200 dark:border-neutral-800 text-sm print:border-neutral-300"
-              >
-                <span>{product!.name}</span>
-                <span className="font-mono font-bold">
-                  {ordered.qty} {product!.unit}
-                </span>
-              </div>
-            ))
-          )}
+          <ul className="ios-karte mb-4 divide-y divide-(--ios-linie)">
+            {lines.length === 0 ? (
+              <li className="px-4 py-3 text-(--ios-text2)">Keine Produkte in dieser Buchung.</li>
+            ) : (
+              lines.map(({ ordered, product }) => (
+                <li key={ordered.id} className="flex min-h-13 items-center justify-between gap-3 px-4 py-2">
+                  <span>{product!.name}</span>
+                  <span className="font-semibold tabular-nums">
+                    {ordered.qty} {product!.unit}
+                  </span>
+                </li>
+              ))
+            )}
+          </ul>
+
+          <dl className="ios-karte divide-y divide-(--ios-linie) text-[15px]">
+            <Fact label="Datum" value={booking.date.split('-').reverse().join('.')} />
+            <Fact label="Zeit" value={`${booking.time_from?.slice(0, 5)}–${booking.time_to?.slice(0, 5)}`} />
+            <Fact label="Standort" value={roomLocationName(rooms, locations, booking.room)} />
+            <Fact label="Teilnehmer" value={String(booking.participants ?? 1)} />
+            <Fact label="Kostenstelle" value={booking.costcenter} />
+          </dl>
         </div>
 
         {fehler && (
-          <div className="px-5 pb-2 text-xs text-red-600 dark:text-red-500 print:hidden">{fehler}</div>
+          <div role="alert" className="px-4 pt-2 text-[13px] text-(--ios-fehler) print:hidden">{fehler}</div>
         )}
 
-        <div className="flex flex-wrap justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800 print:hidden">
-          <button className="btn-secondary" onClick={print}>
-            Drucken
-          </button>
-          <button className="btn-secondary" onClick={onClose}>
-            Schließen
-          </button>
-          {deliveryStatus === 'vorbereitet' && (
-            <button className="btn-secondary" onClick={() => advance('offen')} disabled={saving}>
-              ↩ Offen
+        <div className="flex flex-col gap-1 px-4 pt-3 pb-4 print:hidden">
+          {weiter && (
+            <button type="button" className="ios-haupt" onClick={() => advance(weiter)} disabled={saving}>
+              {deliveryStatus === 'offen' ? 'Als vorbereitet markieren' : 'Lieferung quittieren'}
             </button>
           )}
-          {deliveryStatus === 'ausgeliefert' && (
-            <button className="btn-secondary" onClick={() => advance('vorbereitet')} disabled={saving}>
-              ↩ Nicht ausgeliefert
+          <div className="flex justify-center gap-6">
+            {zurueck && (
+              <button type="button" className="min-h-11 text-(--ios-tint)" onClick={() => advance(zurueck)} disabled={saving}>
+                {deliveryStatus === 'vorbereitet' ? 'Zurück auf Offen' : 'Nicht ausgeliefert'}
+              </button>
+            )}
+            <button type="button" className="min-h-11 text-(--ios-tint)" onClick={print}>
+              Drucken
             </button>
-          )}
-          {deliveryStatus === 'offen' && (
-            <button className="btn-primary" onClick={() => advance('vorbereitet')} disabled={saving}>
-              Vorbereitet
-            </button>
-          )}
-          {deliveryStatus === 'vorbereitet' && (
-            <button className="btn-primary" onClick={() => advance('ausgeliefert')} disabled={saving}>
-              Ausgeliefert (quittieren)
-            </button>
-          )}
+          </div>
         </div>
       </div>
     </Dialog>
@@ -155,9 +145,9 @@ export function ServiceDetailModal({
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div>
-      <div className="text-[11px] uppercase text-neutral-600 dark:text-neutral-400 mb-0.5">{label}</div>
-      <div className="font-semibold">{value}</div>
+    <div className="flex min-h-11 items-center justify-between gap-3 px-4 py-2">
+      <dt className="text-(--ios-text2)">{label}</dt>
+      <dd className="text-right">{value}</dd>
     </div>
   )
 }

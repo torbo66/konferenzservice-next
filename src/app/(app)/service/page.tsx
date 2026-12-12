@@ -17,6 +17,7 @@ export default async function ServicePage() {
       products={products}
       rooms={visibleRooms(rooms, profile)}
       locations={locations}
+      standort={locations.find((l) => l.id === profile.location_id)?.name ?? 'Kein Standort'}
     />
   )
 }

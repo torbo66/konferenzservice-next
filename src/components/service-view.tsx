@@ -1,139 +1,138 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import { heuteIso } from '@/lib/datum'
+import { LIEFERSTATUS } from './service-status'
 import type { Booking, Location, Product, Room } from '@/lib/types'
 import { ServiceDetailModal } from './service-detail-modal'
 import { ServiceConsumptionModal } from './service-consumption-modal'
 
-const STATUS_LABEL: Record<string, string> = { pending: 'Ausstehend', active: 'Aktiv' }
-const DELIVERY_LABEL: Record<string, string> = {
-  offen: 'Offen',
-  vorbereitet: 'Vorbereitet',
-  ausgeliefert: 'Ausgeliefert',
+// "2026-12-12" wird zu "Sa., 12. Dez.", unabhängig von der Zeitzone des Rechners.
+function datumText(iso: string, stil: 'short' | 'long' = 'short') {
+  return new Intl.DateTimeFormat('de-DE', { weekday: stil, day: 'numeric', month: stil, timeZone: 'UTC' })
+    .format(new Date(`${iso}T00:00:00Z`))
 }
+
+const nachZeit = (a: Booking, b: Booking) =>
+  `${a.date} ${a.time_from}`.localeCompare(`${b.date} ${b.time_from}`)
+
+const nieAendern = () => () => {}
 
 export function ServiceView({
   initialBookings,
   products,
   rooms,
   locations,
+  standort,
 }: {
   initialBookings: Booking[]
   products: Product[]
   rooms: Room[]
   locations: Location[]
+  standort: string
 }) {
   const [bookings, setBookings] = useState(initialBookings)
   const [detailBooking, setDetailBooking] = useState<Booking | null>(null)
   const [consumptionBooking, setConsumptionBooking] = useState<Booking | null>(null)
 
-  const prep = useMemo(
-    () => bookings.filter((b) => b.status === 'pending' || b.status === 'active'),
-    [bookings]
-  )
-  const consumption = useMemo(() => bookings.filter((b) => b.status === 'done'), [bookings])
+  const [ansicht, setAnsicht] = useState<'liefern' | 'verbrauch'>('liefern')
+  // Erst im Browser bekannt: Der Server rechnet in einer anderen Zeitzone.
+  const heute = useSyncExternalStore(nieAendern, () => heuteIso(), () => '')
+
+  const gruppen = useMemo(() => {
+    if (ansicht === 'verbrauch') {
+      const fertig = bookings.filter((b) => b.status === 'done').sort(nachZeit).reverse()
+      return fertig.length ? [{ titel: 'Beendete Veranstaltungen', zeilen: fertig, mitDatum: true }] : []
+    }
+    const liefern = bookings.filter((b) => b.status === 'pending' || b.status === 'active').sort(nachZeit)
+    const offen = liefern.filter((b) => b.delivery_status !== 'ausgeliefert')
+    const geliefert = liefern.filter((b) => b.delivery_status === 'ausgeliefert')
+    const tage = [...new Set(offen.map((b) => b.date))].map((tag) => ({
+      titel: tag === heute ? `Heute, ${datumText(tag)}` : datumText(tag),
+      zeilen: offen.filter((b) => b.date === tag),
+      mitDatum: false,
+    }))
+    if (geliefert.length) tage.push({ titel: 'Ausgeliefert', zeilen: geliefert, mitDatum: true })
+    return tage
+  }, [bookings, ansicht, heute])
 
   function handleUpdated(b: Booking) {
     setBookings((prev) => prev.map((x) => (x.id === b.id ? b : x)))
   }
 
   return (
-    <div>
-      <h1 className="text-xl font-bold mb-6">
-        Serv<span className="text-lime-700 dark:text-lime-400">ice</span>
-      </h1>
+    <div className="ios mx-auto max-w-2xl">
+      <div className="px-1 text-[13px] text-(--ios-text2) min-h-[17px]">
+        {heute && `${datumText(heute, 'long')} · ${standort}`}
+      </div>
+      <h1 className="mx-1 mb-3 text-[34px] font-bold leading-tight tracking-tight">Service</h1>
 
-      <div className="border border-neutral-200 dark:border-neutral-800 rounded mb-6">
-        <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 text-xs font-mono uppercase text-lime-700 dark:text-lime-400">
-          Vorbereitung & Lieferung
-        </div>
-        <div className="p-4">
-          <p className="text-xs text-neutral-600 dark:text-neutral-400 mb-4">
-            Bevorstehende und laufende Buchungen an deinem Standort. Produkte richten, ausliefern,
-            Lieferung quittieren.
-          </p>
-          {prep.length === 0 ? (
-            <div className="text-neutral-600 dark:text-neutral-400 text-sm">Keine anstehenden Buchungen.</div>
-          ) : (
-            prep.map((b) => {
-              const ds = b.delivery_status || 'offen'
-              const cnt = b.products?.reduce((s, p) => s + p.qty, 0) ?? 0
-              return (
-                <button
-                  type="button"
-                  key={b.id}
-                  onClick={() => setDetailBooking(b)}
-                  className="w-full text-left flex justify-between items-center gap-3 border border-neutral-200 dark:border-neutral-800 rounded p-4 mb-2 cursor-pointer hover:border-neutral-400 dark:hover:border-neutral-700"
-                >
-                  <span className="block">
-                    <span className="block font-bold">{b.room}</span>
-                    <span className="block text-xs text-neutral-600 dark:text-neutral-400 font-mono">
-                      {b.date} {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)} · {cnt} Pos.
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-xs px-2 py-0.5 rounded bg-neutral-200 dark:bg-neutral-700">
-                      {STATUS_LABEL[b.status]}
-                    </span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
-                      {DELIVERY_LABEL[ds]}
-                    </span>
-                    <span className="text-neutral-600 dark:text-neutral-400">›</span>
-                  </span>
-                </button>
-              )
-            })
-          )}
-        </div>
+      <div className="mb-6 flex rounded-[10px] bg-(--ios-fuell) p-0.5">
+        {(['liefern', 'verbrauch'] as const).map((a) => (
+          <button
+            key={a}
+            type="button"
+            aria-pressed={ansicht === a}
+            onClick={() => setAnsicht(a)}
+            className={`flex-1 min-h-11 rounded-lg text-[15px] font-semibold ${ansicht === a ? 'bg-(--ios-wahl) shadow-sm' : ''}`}
+          >
+            {a === 'liefern' ? 'Liefern' : 'Verbrauch'}
+          </button>
+        ))}
       </div>
 
-      <div className="border border-neutral-200 dark:border-neutral-800 rounded">
-        <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 text-xs font-mono uppercase text-lime-700 dark:text-lime-400">
-          Verbrauch erfassen
-        </div>
-        <div className="p-4">
-          <p className="text-xs text-neutral-600 dark:text-neutral-400 mb-4">
-            Veranstaltungen an deinem Standort, die von einem Admin/Nutzer bereits als beendet
-            markiert wurden. Tatsächlichen Verbrauch eintragen — der Rücklauf wird automatisch
-            berechnet.
-          </p>
-          {consumption.length === 0 ? (
-            <div className="text-neutral-600 dark:text-neutral-400 text-sm">
-              Keine Buchungen zur Verbrauchserfassung. Eine Buchung erscheint hier erst, sobald ein
-              Admin oder Nutzer die Veranstaltung über &quot;Buchungen&quot; als beendet markiert
-              hat.
-            </div>
-          ) : (
-            consumption.map((b) => {
-              const erfasst = b.billing_data && Object.keys(b.billing_data).length > 0
+      {gruppen.length === 0 && (
+        <p className="px-4 py-8 text-center text-[15px] text-(--ios-text2)">
+          {ansicht === 'liefern'
+            ? 'Keine anstehenden Buchungen.'
+            : 'Noch nichts zu erfassen. Eine Buchung erscheint hier, sobald sie unter "Buchungen" als beendet markiert ist.'}
+        </p>
+      )}
+
+      {gruppen.map((g) => (
+        <section key={g.titel} className="mb-6">
+          <h2 className="mx-4 mb-2 text-[13px] font-semibold text-(--ios-text2)">{g.titel}</h2>
+          <ul className="overflow-hidden rounded-xl bg-(--ios-zelle)">
+            {g.zeilen.map((b) => {
+              const erfasst = !!b.billing_data && Object.keys(b.billing_data).length > 0
+              const st =
+                ansicht === 'liefern'
+                  ? LIEFERSTATUS[b.delivery_status || 'offen']
+                  : erfasst
+                    ? { text: 'Erfasst', zeichen: '●', farbe: 'var(--ios-fertig)' }
+                    : { text: 'Verbrauch offen', zeichen: '○', farbe: 'var(--ios-offen)' }
               return (
-                <button
-                  type="button"
-                  key={b.id}
-                  onClick={() => setConsumptionBooking(b)}
-                  className="w-full text-left flex justify-between items-center gap-3 border border-neutral-200 dark:border-neutral-800 rounded p-4 mb-2 cursor-pointer hover:border-neutral-400 dark:hover:border-neutral-700"
-                >
-                  <span className="block">
-                    <span className="block font-bold">{b.room}</span>
-                    <span className="block text-xs text-neutral-600 dark:text-neutral-400 font-mono">
-                      {b.date} {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)} ·{' '}
-                      {b.participants ?? 1} Teilnehmer
+                <li key={b.id} className="group">
+                  <button
+                    type="button"
+                    onClick={() => (ansicht === 'liefern' ? setDetailBooking(b) : setConsumptionBooking(b))}
+                    className="flex w-full cursor-pointer items-center gap-3 pl-4 text-left"
+                  >
+                    <span className="block w-12 shrink-0 tabular-nums">
+                      <span className="block font-semibold">{b.time_from?.slice(0, 5)}</span>
+                      <span className="block text-[13px] text-(--ios-text2)">{b.time_to?.slice(0, 5)}</span>
                     </span>
-                  </span>
-                  <span className="flex items-center gap-2">
-                    {erfasst && (
-                      <span className="text-xs px-2 py-0.5 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
-                        ✓ erfasst
+                    <span className="flex min-w-0 flex-1 items-center gap-2 border-b border-(--ios-linie) py-3 pr-4 group-last:border-b-0">
+                      <span className="block min-w-0 flex-1">
+                        <span className="block">{b.room}</span>
+                        <span className="block text-[13px] text-(--ios-text2)">
+                          {g.mitDatum && `${datumText(b.date)} · `}
+                          {b.participants ?? 1} {(b.participants ?? 1) === 1 ? 'Person' : 'Personen'}
+                        </span>
+                        <span className="mt-0.5 block text-[13px] font-semibold" style={{ color: st.farbe }}>
+                          <span aria-hidden="true">{st.zeichen} </span>
+                          {st.text}
+                        </span>
                       </span>
-                    )}
-                    <span className="text-neutral-600 dark:text-neutral-400">›</span>
-                  </span>
-                </button>
+                      <span aria-hidden="true" className="text-xl text-neutral-400">›</span>
+                    </span>
+                  </button>
+                </li>
               )
-            })
-          )}
-        </div>
-      </div>
+            })}
+          </ul>
+        </section>
+      ))}
 
       {detailBooking && (
         <ServiceDetailModal
