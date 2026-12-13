@@ -225,7 +225,7 @@ export function CalendarView({
               })
             : 'Kein Tag ausgewählt'}
         </div>
-        <ul className="lg:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
+        <ul className="2xl:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
           {dayBookings.length === 0 && (
             <li className="py-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
               {selected ? 'Keine Aufträge an diesem Tag.' : 'Datum im Kalender auswählen.'}
@@ -246,7 +246,7 @@ export function CalendarView({
             />
           ))}
         </ul>
-        <table className="hidden lg:table w-full text-sm">
+        <table className="hidden 2xl:table w-full text-sm">
           <thead>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {['Raum', 'Standort', 'Datum / Zeit', 'Kostenstelle', 'Teilnehmer', 'Produkte', 'Status', 'Aktionen'].map(

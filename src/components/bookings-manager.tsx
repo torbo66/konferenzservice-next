@@ -171,7 +171,7 @@ export function BookingsManager({
       )}
 
       <div className="border border-neutral-200 dark:border-neutral-800 rounded overflow-x-auto">
-        <ul className="lg:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
+        <ul className="2xl:hidden divide-y divide-neutral-200 dark:divide-neutral-800">
           {filtered.length === 0 && (
             <li className="py-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
               Keine Buchungen gefunden.
@@ -192,7 +192,7 @@ export function BookingsManager({
             />
           ))}
         </ul>
-        <table className="hidden lg:table w-full text-sm">
+        <table className="hidden 2xl:table w-full text-sm">
           <thead>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {headers.map((h) => (

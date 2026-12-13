@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.20',
+    date: '13.12.2026',
+    changes: [
+      'Buchungen, Übersicht und Kalender zeigen die Karten mit der Symbolreihe jetzt auch auf dem iPad im Querformat und auf kleineren Laptops. Die Knöpfe stehen dort nebeneinander unter jedem Eintrag, statt sich in der Tabelle zu stapeln. Die Tabelle erscheint erst auf breiten Bildschirmen ab 1536 Pixeln.',
+    ],
+  },
+  {
     version: '2.2.19',
     date: '13.12.2026',
     changes: [
