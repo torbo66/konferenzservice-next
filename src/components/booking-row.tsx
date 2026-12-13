@@ -95,7 +95,7 @@ export function BookingRow({
   const loc = roomLocationName(rooms, locations, b.room)
 
   const actions = (
-    <div className="flex gap-1.5">
+    <div className="flex flex-wrap gap-1.5">
       {!locked && (
         <button className="btn-secondary" onClick={() => onEdit(b)} aria-label="Buchung bearbeiten">
           ✎
@@ -111,11 +111,11 @@ export function BookingRow({
           title={`Zurück auf ${STATUS_LABEL[previousStatus(b.status)!]}`}
           onClick={() => onRevertStatus(b)}
         >
-          ↩ Zurück
+          ↩
         </button>
       )}
       {!locked && b.status !== 'billed' && (
-        <button className="btn-secondary" onClick={() => onAdvanceStatus(b)}>
+        <button className="btn-secondary whitespace-nowrap" onClick={() => onAdvanceStatus(b)}>
           {nextStatusLabel(b.status)}
         </button>
       )}

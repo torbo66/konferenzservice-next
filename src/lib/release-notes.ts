@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.19',
+    date: '13.12.2026',
+    changes: [
+      'Auf dem iPad im Querformat passt die Buchungstabelle jetzt ins Bild. Die Aktionen dürfen umbrechen, "Zurück" ist nur noch ein Pfeil, und "Beenden" wird nicht mehr abgeschnitten.',
+    ],
+  },
+  {
     version: '2.2.18',
     date: '13.12.2026',
     changes: [
