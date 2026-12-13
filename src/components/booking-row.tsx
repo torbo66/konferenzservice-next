@@ -184,7 +184,7 @@ export function BookingCard({
   const locked = b.status === 'billed' && role !== 'admin'
   const count = b.products?.reduce((s, p) => s + p.qty, 0) ?? 0
   const zurueck = previousStatus(b.status)
-  const knopf = 'btn-secondary flex-1 min-w-0 flex flex-col items-center justify-center gap-1 min-h-14 !px-1 !py-2 text-[11px]'
+  const knopf = 'btn-secondary flex-1 md:flex-none md:w-24 min-w-0 flex flex-col items-center justify-center gap-0.5 min-h-14 md:min-h-12 !px-1 !py-1.5 text-[11px]'
 
   return (
     <li className="p-3">
@@ -194,18 +194,20 @@ export function BookingCard({
           {STATUS_LABEL[b.status]}
         </span>
       </div>
-      <div className="text-sm mt-1">
-        {new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE', {
-          weekday: 'short',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        })}
-        , {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)}
-      </div>
-      <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
-        {roomLocationName(rooms, locations, b.room)} · {b.costcenter} · {b.participants} Teilnehmer ·{' '}
-        {count} Pos.
+      <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-sm">
+        <span>
+          {new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE', {
+            weekday: 'short',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+          })}
+          , {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)}
+        </span>
+        <span className="text-neutral-700 dark:text-neutral-300">
+          {roomLocationName(rooms, locations, b.room)} · {b.costcenter} · {b.participants} Teilnehmer ·{' '}
+          {count} Pos.
+        </span>
       </div>
       <div className="flex gap-2 mt-3">
         {!locked && b.status !== 'billed' && (
@@ -236,7 +238,7 @@ export function BookingCard({
         </button>
         {!locked && (
           <button
-            className="btn-danger flex-1 min-w-0 flex flex-col items-center justify-center gap-1 min-h-14 !px-1 !py-2 text-[11px]"
+            className="btn-danger flex-1 md:flex-none md:w-24 md:ml-auto min-w-0 flex flex-col items-center justify-center gap-0.5 min-h-14 md:min-h-12 !px-1 !py-1.5 text-[11px]"
             onClick={() => onDelete(b)}
           >
             <AktionsSymbol name="loeschen" />

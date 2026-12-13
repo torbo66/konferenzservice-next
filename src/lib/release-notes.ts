@@ -15,6 +15,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.21',
+    date: '13.12.2026',
+    changes: [
+      'In den Buchungskarten stehen Standort, Kostenstelle, Teilnehmer und Positionen jetzt in normaler Schriftgröße in der Zeile mit Datum und Uhrzeit. Auf dem Handy bricht die Angabe in die nächste Zeile um.',
+      'Die Knöpfe der Karte sind auf iPad und Laptop schmaler und werden nicht mehr über die ganze Breite gezogen. Löschen steht rechts abgesetzt.',
+    ],
+  },
+  {
     version: '2.2.20',
     date: '13.12.2026',
     changes: [
