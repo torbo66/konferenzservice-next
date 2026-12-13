@@ -225,9 +225,9 @@ export function BookingCard({
           </button>
         )}
         {!locked && (
-          <button className={knopf} onClick={() => onEdit(b)}>
+          <button className={knopf} onClick={() => onEdit(b)} aria-label="Bearbeiten">
             <AktionsSymbol name="bearbeiten" />
-            <span className="truncate max-w-full">Bearbeiten</span>
+            <span className="truncate max-w-full">Ändern</span>
           </button>
         )}
         <button className={knopf} onClick={() => onPrint(b)}>

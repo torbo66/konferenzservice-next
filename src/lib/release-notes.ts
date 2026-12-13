@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.18',
+    date: '13.12.2026',
+    changes: [
+      'In den Buchungskarten heißt der Knopf jetzt "Ändern" statt "Bearbeiten". Bei fünf Knöpfen in einer Reihe wurde das längere Wort abgeschnitten.',
+    ],
+  },
+  {
     version: '2.2.17',
     date: '13.12.2026',
     changes: [
