@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.22',
+    date: '13.12.2026',
+    changes: [
+      'In den Einstellungen sehen nur noch Administratoren die automatische Abmeldung, die Schnellauswahl und den Datenexport. Alle anderen sehen dort nur noch die Passwortänderung. Die automatische Abmeldung gilt für alle weiterhin, sie ist nur nicht mehr sichtbar.',
+    ],
+  },
+  {
     version: '2.2.21',
     date: '13.12.2026',
     changes: [
