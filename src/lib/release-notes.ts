@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.15',
+    date: '13.12.2026',
+    changes: [
+      'Neue Passwörter brauchen jetzt Groß- und Kleinbuchstaben, eine Ziffer und ein Sonderzeichen. Die App sagt vorher, was fehlt, statt eine unklare Fehlermeldung vom Server zu zeigen.',
+    ],
+  },
+  {
     version: '2.2.14',
     date: '13.12.2026',
     changes: [
