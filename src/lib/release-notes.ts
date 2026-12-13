@@ -15,6 +15,15 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.13',
+    date: '13.12.2026',
+    changes: [
+      'Abrechnung, Produkte, Benutzer und Konferenzräume werden auf Handy und Tablet als Karten gezeigt. Vorher waren es Tabellen, bei denen man seitlich wischen musste und ausgerechnet Produktname und Benutzername aus dem Bild verschwanden.',
+      'Beträge stehen jetzt überall in deutscher Schreibweise, also 23,50 € statt 23.50 €.',
+      'Datumsangaben in Abrechnung und Buchungsliste erscheinen als 27.07.2026 statt 2026-07-27.',
+    ],
+  },
+  {
     version: '2.2.12',
     date: '12.12.2026',
     changes: [

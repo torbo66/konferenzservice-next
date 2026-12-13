@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { heuteIso } from '@/lib/datum'
 import type { Booking, BookingProduct, CostCenter, Product, Room } from '@/lib/types'
+import { euro } from '@/lib/format'
 
 interface Props {
   editing: Booking | null
@@ -262,7 +263,7 @@ export function BookingModal({
                         {product!.name} × {q}
                       </span>
                       <span className="text-neutral-500 dark:text-neutral-400 font-mono">
-                        {(product!.price * q).toFixed(2)} €
+                        {euro(product!.price * q)}
                       </span>
                     </div>
                   ))}
@@ -322,7 +323,7 @@ export function BookingModal({
                         <div className="min-w-0">
                           <div className="text-sm truncate">{p.name}</div>
                           <div className="text-xs text-neutral-600 dark:text-neutral-400">
-                            {p.category} · {p.price.toFixed(2)} € / {p.unit}
+                            {p.category} · {euro(p.price)} / {p.unit}
                           </div>
                         </div>
                       </div>

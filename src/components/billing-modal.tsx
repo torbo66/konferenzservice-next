@@ -4,6 +4,7 @@ import { Dialog } from './dialog'
 import { useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Booking, Product } from '@/lib/types'
+import { euro } from '@/lib/format'
 
 interface Props {
   booking: Booking
@@ -99,7 +100,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
                   className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-2 items-center py-2 border-b border-neutral-100 dark:border-neutral-900 text-sm"
                 >
                   <div>{product!.name}</div>
-                  <div className="font-mono text-xs">{product!.price.toFixed(2)} €</div>
+                  <div className="font-mono text-xs">{euro(product!.price)}</div>
                   <div className="font-mono text-xs">{ordered.qty}</div>
                   <div>
                     <input
@@ -114,7 +115,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
                     />
                   </div>
                   <div className="font-mono text-xs text-lime-700 dark:text-lime-400">
-                    {(c * (product?.price ?? 0)).toFixed(2)} €
+                    {euro(c * (product?.price ?? 0))}
                   </div>
                 </div>
               )
@@ -123,7 +124,7 @@ export function BillingModal({ booking, products, readOnly, onClose, onCompleted
 
           <div className="flex justify-between items-center mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
             <span className="text-sm">Gesamtbetrag:</span>
-            <span className="font-bold text-lime-700 dark:text-lime-400">{total.toFixed(2).replace('.', ',')} €</span>
+            <span className="font-bold text-lime-700 dark:text-lime-400">{euro(total)}</span>
           </div>
         </div>
         <div className="flex justify-end gap-2 px-5 py-4 border-t border-neutral-200 dark:border-neutral-800">

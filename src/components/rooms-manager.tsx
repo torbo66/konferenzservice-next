@@ -135,7 +135,76 @@ export function RoomsManager({
           </button>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Handy: Karten statt Tabelle */}
+        <div className="lg:hidden space-y-2">
+          {rooms.length === 0 ? (
+            <div className="py-6 text-center text-neutral-600 dark:text-neutral-400">
+              Noch keine Räume angelegt.
+            </div>
+          ) : (
+            rooms.map((r) => (
+              <div key={r.id} className="border border-neutral-200 dark:border-neutral-800 rounded p-3">
+                {editingId === r.id ? (
+                  <input
+                    autoFocus
+                    aria-label="Neuer Raumname"
+                    value={editValue}
+                    onChange={(e) => setEditValue(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') confirmRename(r)
+                      if (e.key === 'Escape') cancelEdit()
+                    }}
+                    disabled={renaming}
+                    className="input w-full font-bold"
+                  />
+                ) : (
+                  <div className="font-bold">{r.name}</div>
+                )}
+
+                <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mt-3 mb-1">
+                  Standort
+                </label>
+                <select
+                  aria-label={`Standort von ${r.name}`}
+                  value={r.location_id ?? ''}
+                  onChange={(e) => updateRoomLocation(r, e.target.value)}
+                  className="input w-full"
+                >
+                  <option value="">— keiner —</option>
+                  {locations.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.name}
+                    </option>
+                  ))}
+                </select>
+
+                <div className="mt-3 flex gap-2">
+                  {editingId === r.id ? (
+                    <>
+                      <button className="btn-primary flex-1" onClick={() => confirmRename(r)} disabled={renaming}>
+                        Speichern
+                      </button>
+                      <button className="btn-secondary flex-1" onClick={cancelEdit} disabled={renaming}>
+                        Abbrechen
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button className="btn-secondary flex-1" onClick={() => startEdit(r)}>
+                        Umbenennen
+                      </button>
+                      <button className="btn-danger" onClick={() => removeRoom(r)}>
+                        Löschen
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div className="hidden lg:block overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800">

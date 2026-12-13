@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Category, Product } from '@/lib/types'
 import { ProductCsvImport } from './product-csv-import'
+import { euro } from '@/lib/format'
 
 export function ProductsManager({
   initialProducts,
@@ -142,7 +143,50 @@ export function ProductsManager({
           placeholder="Suche nach Name, PLU oder Kategorie..."
           className="input w-full mb-3"
         />
-        <div className="overflow-x-auto">
+        {/* Handy: Karten statt Tabelle */}
+        <div className="lg:hidden space-y-2">
+          {filteredProducts.length === 0 ? (
+            <div className="py-6 text-center text-neutral-600 dark:text-neutral-400">
+              {products.length === 0
+                ? 'Noch keine Produkte angelegt.'
+                : 'Keine Treffer für diese Suche.'}
+            </div>
+          ) : (
+            filteredProducts.map((p) => (
+              <div key={p.id} className="border border-neutral-200 dark:border-neutral-800 rounded p-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="font-bold">{p.name}</div>
+                    <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                      {p.category} · {p.unit}
+                      {p.plu && <span className="font-mono"> · PLU {p.plu}</span>}
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="font-mono font-bold">{euro(p.price)}</div>
+                    {p.inactive && (
+                      <div className="text-xs text-neutral-500 dark:text-neutral-400">Inaktiv</div>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <button className="btn-secondary flex-1" onClick={() => openEdit(p)}>
+                    Bearbeiten
+                  </button>
+                  <button
+                    className="btn-danger"
+                    onClick={() => remove(p)}
+                    aria-label={`${p.name} löschen`}
+                  >
+                    Löschen
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div className="hidden lg:block overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800">
@@ -162,7 +206,7 @@ export function ProductsManager({
                 <td className="py-2">{p.name}</td>
                 <td className="py-2">{p.category}</td>
                 <td className="py-2 text-neutral-500 dark:text-neutral-400">{p.unit}</td>
-                <td className="py-2 font-mono">{p.price.toFixed(2)} €</td>
+                <td className="py-2 font-mono">{euro(p.price)}</td>
                 <td className="py-2">
                   {p.inactive ? (
                     <span className="text-xs px-2 py-0.5 rounded bg-neutral-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400">

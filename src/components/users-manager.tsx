@@ -164,7 +164,67 @@ export function UsersManager({
         Benutzer
       </div>
       <div className="p-4">
-        <div className="overflow-x-auto">
+        {/* Handy: Karten statt Tabelle */}
+        <div className="lg:hidden space-y-2">
+          {users.map((u) => (
+            <div key={u.id} className="border border-neutral-200 dark:border-neutral-800 rounded p-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="font-bold truncate">
+                    {u.vorname} {u.nachname}
+                  </div>
+                  <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400 truncate">
+                    {u.username}
+                  </div>
+                </div>
+                <span className={`shrink-0 text-xs px-2 py-0.5 rounded ${ROLE_CLASS[u.role]}`}>
+                  {ROLE_LABEL[u.role]}
+                </span>
+              </div>
+
+              <div className="mt-3">
+                <label className="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400 mb-1">
+                  Standort
+                </label>
+                {u.role === 'admin' ? (
+                  <div className="text-sm text-neutral-600 dark:text-neutral-400">Alle</div>
+                ) : (
+                  <select
+                    aria-label={`Standort von ${u.username}`}
+                    value={u.location_id ?? ''}
+                    onChange={(e) => updateLocation(u, e.target.value)}
+                    className="input w-full"
+                  >
+                    <option value="">— keiner —</option>
+                    {locations.map((l) => (
+                      <option key={l.id} value={l.id}>
+                        {l.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button className="btn-secondary flex-1" onClick={() => openEdit(u)}>
+                  Bearbeiten
+                </button>
+                {u.id !== currentUserId && (
+                  <button className="btn-secondary flex-1" onClick={() => resetPassword(u)}>
+                    Passwort
+                  </button>
+                )}
+                {users.length > 1 && u.id !== currentUserId && (
+                  <button className="btn-danger" onClick={() => deleteUser(u)}>
+                    Löschen
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden lg:block overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm table-fixed">
           <thead>
             <tr className="text-left text-xs uppercase text-neutral-600 dark:text-neutral-400 border-b border-neutral-200 dark:border-neutral-800">

@@ -1,4 +1,5 @@
 import type { Booking, Role, Room } from '@/lib/types'
+import { datumDe, uhrzeit } from '@/lib/format'
 
 const STATUS_LABEL: Record<string, string> = {
   pending: 'Ausstehend',
@@ -97,7 +98,7 @@ export function BookingRow({
         <td className="py-2 px-2">{b.room}</td>
         <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{loc}</td>
         <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-          {b.date} {b.time_from?.slice(0, 5)}–{b.time_to?.slice(0, 5)}
+          {datumDe(b.date)} {uhrzeit(b.time_from)}–{uhrzeit(b.time_to)}
         </td>
         <td className="py-2 px-2">{b.costcenter}</td>
         <td className="py-2 px-2 font-mono text-xs">{b.participants}</td>
@@ -117,7 +118,7 @@ export function BookingRow({
       <td className="py-2 px-2 font-mono text-xs text-neutral-600 dark:text-neutral-400">#{b.id}</td>
       <td className="py-2 px-2">{b.room}</td>
       <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{loc}</td>
-      <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{b.date}</td>
+      <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{datumDe(b.date)}</td>
       <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{b.time_from?.slice(0, 5)}</td>
       <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{b.time_to?.slice(0, 5)}</td>
       <td className="py-2 px-2">{b.costcenter}</td>

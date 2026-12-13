@@ -11,6 +11,7 @@ import {
   visibleRooms,
 } from '@/lib/data'
 import { BookingsManager } from '@/components/bookings-manager'
+import { euro } from '@/lib/format'
 
 function ymd(d: Date) {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
@@ -45,7 +46,7 @@ export default async function UebersichtPage() {
     { label: 'Heute', value: todayCount },
     { label: 'Aktiv', value: activeCount },
     { label: 'Abzurechnen', value: pendingBillCount },
-    { label: 'Umsatz (Monat)', value: revenue.toFixed(2) + ' €' },
+    { label: 'Umsatz (Monat)', value: euro(revenue) },
   ]
 
   return (
