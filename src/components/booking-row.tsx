@@ -194,13 +194,15 @@ export function BookingCard({
         <button className={knopf} onClick={() => onPrint(b)}>
           Drucken
         </button>
-        {!locked && (
-          <button className="btn-danger min-h-11 ml-auto" onClick={() => onDelete(b)}>
-            Löschen
-          </button>
-        )}
         {locked && <span className="text-xs text-neutral-600 dark:text-neutral-400 self-center">🔒 gesperrt</span>}
       </div>
+      {!locked && (
+        <div className="flex justify-end mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+          <button className="btn-danger min-h-11" onClick={() => onDelete(b)}>
+            Löschen
+          </button>
+        </div>
+      )}
     </li>
   )
 }

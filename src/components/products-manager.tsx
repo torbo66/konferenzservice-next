@@ -194,7 +194,7 @@ export function ProductsManager({
               <th className="py-2 font-medium">Name</th>
               <th className="py-2 font-medium">Kategorie</th>
               <th className="py-2 font-medium">Einheit</th>
-              <th className="py-2 font-medium">Preis</th>
+              <th className="py-2 pr-6 font-medium text-right">Preis</th>
               <th className="py-2 font-medium">Status</th>
               <th className="py-2 font-medium">Aktionen</th>
             </tr>
@@ -206,16 +206,19 @@ export function ProductsManager({
                 <td className="py-2">{p.name}</td>
                 <td className="py-2">{p.category}</td>
                 <td className="py-2 text-neutral-500 dark:text-neutral-400">{p.unit}</td>
-                <td className="py-2 font-mono">{euro(p.price)}</td>
+                <td className="py-2 pr-6 font-mono text-right">{euro(p.price)}</td>
                 <td className="py-2">
                   {p.inactive ? (
                     <span className="text-xs px-2 py-0.5 rounded bg-neutral-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400">
                       Inaktiv
                     </span>
                   ) : (
-                    <span className="text-xs px-2 py-0.5 rounded bg-lime-500/20 text-lime-800 dark:text-lime-400">
-                      Aktiv
-                    </span>
+                    <span
+                      className="inline-block w-2.5 h-2.5 rounded-full bg-lime-600 dark:bg-lime-500 align-middle"
+                      title="Aktiv"
+                      role="img"
+                      aria-label="Aktiv"
+                    />
                   )}
                 </td>
                 <td className="py-2 flex gap-1.5">

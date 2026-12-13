@@ -148,7 +148,7 @@ export function BillingManager({
           <thead>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-left text-xs uppercase text-neutral-600 dark:text-neutral-400">
               {['ID', 'Raum', 'Datum', 'Kostenstelle', 'Best. Gesamt', 'Status', 'Aktionen'].map((h) => (
-                <th key={h} className="py-2 px-2 font-medium">
+                <th key={h} className={`py-2 px-2 font-medium ${h === 'Best. Gesamt' ? 'text-right pr-6' : ''}`}>
                   {h}
                 </th>
               ))}
@@ -170,7 +170,7 @@ export function BillingManager({
                     <td className="py-2 px-2">{b.room}</td>
                     <td className="py-2 px-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">{datumDe(b.date)}</td>
                     <td className="py-2 px-2">{b.costcenter}</td>
-                    <td className="py-2 px-2 font-mono text-xs">
+                    <td className="py-2 pr-6 px-2 font-mono text-xs text-right">
                       {b.status === 'billed' ? (
                         <span className="text-lime-700 dark:text-lime-400">{euro(total)}</span>
                       ) : (

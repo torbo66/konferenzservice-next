@@ -15,6 +15,16 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.16',
+    date: '13.12.2026',
+    changes: [
+      'Die Reiter unter Stammdaten stehen auf dem Handy in einer Reihe und lassen sich seitlich wischen, statt sich über mehrere Zeilen zu verteilen.',
+      'In den Buchungskarten steht Löschen jetzt abgesetzt in einer eigenen Zeile, damit man es nicht versehentlich neben Bearbeiten trifft.',
+      'Beträge und Preise stehen in den Tabellen am Rechner rechtsbündig.',
+      'Aktive Produkte sind in der Tabelle nur noch mit einem grünen Punkt markiert, nur inaktive tragen ein Etikett.',
+    ],
+  },
+  {
     version: '2.2.15',
     date: '13.12.2026',
     changes: [
