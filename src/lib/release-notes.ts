@@ -15,6 +15,16 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.14',
+    date: '13.12.2026',
+    changes: [
+      'Die untere Leiste auf Handy und Tablet zeigt jetzt Symbole und passt komplett ins Bild. Vorher waren sieben Einträge zu breit und wurden abgeschnitten.',
+      'Stammdaten und Einstellungen stehen für Administratoren unter "Sonstiges". Ein Tipp öffnet die Auswahl, ein Tipp daneben schließt sie wieder.',
+      'Die Kopfzeile auf dem Handy ist aufgeräumt: Der Standort wird nicht mehr abgeschnitten, Abmelden ist ein Symbol.',
+      'Stammdaten bleiben in der Navigation markiert, auch wenn man in einer Unterseite wie Benutzer oder Produkte ist.',
+    ],
+  },
+  {
     version: '2.2.13',
     date: '13.12.2026',
     changes: [
