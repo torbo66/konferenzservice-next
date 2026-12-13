@@ -15,6 +15,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.2.17',
+    date: '13.12.2026',
+    changes: [
+      'In den Buchungskarten stehen alle Aktionen in einer Reihe mit Symbol und Beschriftung wie in der unteren Leiste: Starten bzw. Beenden bzw. Abrechnen, Zurück, Bearbeiten, Drucken und Löschen. Löschen ist rot und steht ganz rechts.',
+    ],
+  },
+  {
     version: '2.2.16',
     date: '13.12.2026',
     changes: [

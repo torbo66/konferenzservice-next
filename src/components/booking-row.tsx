@@ -20,6 +20,42 @@ export function nextStatus(s: string) {
 export function nextStatusLabel(s: string) {
   return s === 'pending' ? '▶ Starten' : s === 'active' ? '■ Beenden' : s === 'done' ? '€ Abrechnen' : ''
 }
+export function nextStatusText(s: string) {
+  return s === 'pending' ? 'Starten' : s === 'active' ? 'Beenden' : s === 'done' ? 'Abrechnen' : ''
+}
+const AKTIONS_SYMBOL: Record<string, React.ReactNode> = {
+  pending: <path d="M7 4l13 8-13 8z" />,
+  active: <rect x="6" y="6" width="12" height="12" rx="2" />,
+  done: <path d="M18 7a7 7 0 1 0 0 10M4 10h9M4 14h9" />,
+  zurueck: (
+    <>
+      <path d="M9 14L4 9l5-5" />
+      <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+    </>
+  ),
+  bearbeiten: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="M13 7l4 4" />
+    </>
+  ),
+  drucken: (
+    <>
+      <path d="M7 9V3h10v6" />
+      <rect x="4" y="9" width="16" height="9" rx="2" />
+      <path d="M7 14h10v7H7z" />
+    </>
+  ),
+  loeschen: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+}
+function AktionsSymbol({ name }: { name: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {AKTIONS_SYMBOL[name]}
+    </svg>
+  )
+}
+
 export function previousStatus(s: string) {
   return s === 'active' ? 'pending' : s === 'done' ? 'active' : null
 }
@@ -148,7 +184,7 @@ export function BookingCard({
   const locked = b.status === 'billed' && role !== 'admin'
   const count = b.products?.reduce((s, p) => s + p.qty, 0) ?? 0
   const zurueck = previousStatus(b.status)
-  const knopf = 'btn-secondary min-h-11 whitespace-nowrap'
+  const knopf = 'btn-secondary flex-1 min-w-0 flex flex-col items-center justify-center gap-1 min-h-14 !px-1 !py-2 text-[11px]'
 
   return (
     <li className="p-3">
@@ -171,10 +207,11 @@ export function BookingCard({
         {roomLocationName(rooms, locations, b.room)} · {b.costcenter} · {b.participants} Teilnehmer ·{' '}
         {count} Pos.
       </div>
-      <div className="flex flex-wrap gap-2 mt-3">
+      <div className="flex gap-2 mt-3">
         {!locked && b.status !== 'billed' && (
           <button className={knopf} onClick={() => onAdvanceStatus(b)}>
-            {nextStatusLabel(b.status)}
+            <AktionsSymbol name={b.status} />
+            <span className="truncate max-w-full">{nextStatusText(b.status)}</span>
           </button>
         )}
         {zurueck && (
@@ -183,26 +220,31 @@ export function BookingCard({
             aria-label={`Status zurück auf ${STATUS_LABEL[zurueck]}`}
             onClick={() => onRevertStatus(b)}
           >
-            ↩ Zurück
+            <AktionsSymbol name="zurueck" />
+            Zurück
           </button>
         )}
         {!locked && (
           <button className={knopf} onClick={() => onEdit(b)}>
-            Bearbeiten
+            <AktionsSymbol name="bearbeiten" />
+            <span className="truncate max-w-full">Bearbeiten</span>
           </button>
         )}
         <button className={knopf} onClick={() => onPrint(b)}>
+          <AktionsSymbol name="drucken" />
           Drucken
         </button>
-        {locked && <span className="text-xs text-neutral-600 dark:text-neutral-400 self-center">🔒 gesperrt</span>}
-      </div>
-      {!locked && (
-        <div className="flex justify-end mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
-          <button className="btn-danger min-h-11" onClick={() => onDelete(b)}>
+        {!locked && (
+          <button
+            className="btn-danger flex-1 min-w-0 flex flex-col items-center justify-center gap-1 min-h-14 !px-1 !py-2 text-[11px]"
+            onClick={() => onDelete(b)}
+          >
+            <AktionsSymbol name="loeschen" />
             Löschen
           </button>
-        </div>
-      )}
+        )}
+      </div>
+      {locked && <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">🔒 gesperrt</div>}
     </li>
   )
 }
