@@ -190,4 +190,5 @@ stehen in `FREIGABE.md`.
   bleibt bei Supabase angemeldet, bis die Sitzung von selbst endet.
 - Die Funktionen seit Version 2.0.0 wurden nicht im Browser durchgeklickt, nur gebaut und gelesen.
 - `app_meta` ist tot und kann gelöscht werden.
-- Die Skripte unter `skripte/` sind geschrieben, aber nie ausgeführt worden.
+- `datenbank-sichern.ps1` lief am 26.12.2026 erfolgreich. Das Zurückspielen wurde noch nicht geprobt. Die
+  übrigen Skripte unter `skripte/`: am 11.12.2026 noch nicht ausgeführt.

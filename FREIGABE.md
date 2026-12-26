@@ -52,17 +52,18 @@ hat, muss die Datenbank getrennt zurückgesetzt werden.
 .\skripte\datenbank-sichern.ps1
 ```
 
-Legt zwei Dateien in `Projekte\Konferenzservice\datenbank-sicherungen` ab, eine mit dem Schema und
-eine mit den Daten. Beim ersten Lauf fragt die Supabase-CLI nach Anmeldung und Datenbankpasswort.
+Legt drei Dateien in `Projekte\Konferenzservice\datenbank-sicherungen` ab: Schema, Benutzerkonten
+und Daten. Das Skript nutzt `pg_dump` ab Version 17 (PostgreSQL Command Line Tools) und fragt nach
+dem Datenbankpasswort. Docker und die Supabase-CLI braucht es nicht.
 
-Das Skript ist geschrieben, aber noch nie gelaufen. Beim ersten Mal die Ausgabe prüfen und
-kontrollieren, dass beide Dateien eine sinnvolle Größe haben.
+Die Dateien enthalten persönliche Daten und Passwort-Hashes. Nicht ins Repo legen und nicht
+weitergeben. Zurückspielen in der Reihenfolge Schema, Konten, Daten.
 
 Der Free-Plan von Supabase enthält keine automatischen Sicherungen, die man per Klick
 zurückspielen kann. Diese Dateien sind also die einzige Sicherung. Sinnvoll vor jeder Änderung an
 Tabellen oder Funktionen und sonst gelegentlich.
 
-Zurückspielen geht im SQL-Editor des Dashboards oder mit `psql`, Datei für Datei. Das ist
+Zurückspielen geht nur mit `psql`, Datei für Datei, nicht im SQL-Editor des Dashboards. Das ist
 Handarbeit und sollte nur im Ernstfall passieren.
 
 ## Wenn gar nichts mehr geht
